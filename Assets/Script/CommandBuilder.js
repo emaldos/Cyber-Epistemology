@@ -74,6 +74,60 @@
     });
     return button;
   };
+  let infoTipCount = 0;
+  const openInfoTips = new Set();
+  const createInfoTip = (title, text) => {
+    infoTipCount += 1;
+    const cardIdentifier = "builder-info-" + infoTipCount;
+    const button = createElement("button", { className: "info-button", type: "button", "aria-label": "About " + title, "aria-expanded": "false", "aria-controls": cardIdentifier, "aria-describedby": cardIdentifier }, [createIcon("Info.svg")]);
+    const closeButton = createElement("button", { className: "info-card-close", type: "button", "aria-label": "Close" }, [createIcon("Close.svg")]);
+    const card = createElement("div", { className: "info-card", id: cardIdentifier, role: "note" }, [createElement("div", { className: "info-card-header" }, [createElement("span", { className: "info-card-title", text: title }), closeButton]), createElement("p", { className: "info-card-text", text })]);
+    const anchor = createElement("div", { className: "info-anchor" }, [card]);
+    const tip = { button, anchor };
+    const setPeek = isPeek => anchor.classList.toggle("is-peek", isPeek && !anchor.classList.contains("is-open"));
+    const setOpen = isOpen => {
+      anchor.classList.toggle("is-open", isOpen);
+      anchor.classList.remove("is-peek");
+      button.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) openInfoTips.add(tip);
+      else openInfoTips.delete(tip);
+    };
+    tip.close = () => setOpen(false);
+    button.addEventListener("mouseenter", () => setPeek(true));
+    button.addEventListener("mouseleave", () => setPeek(false));
+    button.addEventListener("focus", () => setPeek(true));
+    button.addEventListener("blur", () => setPeek(false));
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      setOpen(!anchor.classList.contains("is-open"));
+    });
+    closeButton.addEventListener("click", () => {
+      setOpen(false);
+      button.focus();
+    });
+    return tip;
+  };
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || !openInfoTips.size) return;
+    [...openInfoTips].forEach(tip => tip.close());
+  });
+  document.addEventListener("click", event => {
+    [...openInfoTips].forEach(tip => {
+      if (!tip.anchor.contains(event.target) && !tip.button.contains(event.target)) tip.close();
+    });
+  });
+  const decoratePanelTitle = container => {
+    const panel = container.closest(".panel");
+    if (!panel || panel.dataset.infoReady) return;
+    panel.dataset.infoReady = "true";
+    const title = panel.querySelector(":scope > .panel-title");
+    const description = title ? [...panel.children].find(child => child.tagName === "P" && !child.classList.contains("reviewed-badge") && !child.classList.contains("panel-lead")) : null;
+    if (!title || !description) return;
+    const titleText = title.querySelector(".panel-title-text") || title;
+    const tip = createInfoTip(titleText.textContent.trim(), description.textContent.trim());
+    titleText.append(tip.button);
+    description.replaceWith(tip.anchor);
+  };
   const buildField = (tool, field) => {
     const identifier = "builder-" + tool.id + "-" + field.name;
     const wrapper = createElement("div", { className: "tool-field" });
@@ -85,7 +139,13 @@
       wrapper.append(check);
       return { wrapper, input };
     }
-    wrapper.append(createElement("label", { className: "tool-label", for: identifier, text: field.label }));
+    const labelRow = createElement("div", { className: "tool-label-row" }, [createElement("label", { className: "tool-label", for: identifier, text: field.label })]);
+    wrapper.append(labelRow);
+    if (field.help) {
+      const tip = createInfoTip(field.label, field.help);
+      labelRow.append(tip.button);
+      wrapper.append(tip.anchor);
+    }
     let input;
     if (field.type === "select") {
       input = createElement("select", { className: "tool-select", id: identifier, "data-field": field.name });
@@ -102,7 +162,6 @@
       else if (saved === undefined && typeof field.default === "string") input.value = field.default;
     }
     wrapper.append(input);
-    if (field.help) wrapper.append(createElement("p", { className: "field-help", text: field.help }));
     return { wrapper, input };
   };
   const readValues = (tool, inputs) => {
@@ -136,14 +195,17 @@
     if (!tool) return null;
     const form = createElement("form", { className: "tool-form", novalidate: "" });
     form.addEventListener("submit", event => event.preventDefault());
-    const grid = createElement("div", { className: "tool-grid" });
+    const grid = createElement("div", { className: "tool-grid builder-grid" });
+    const options = createElement("div", { className: "builder-options" });
     const inputs = [];
     tool.fields.forEach(field => {
       const { wrapper, input } = buildField(tool, field);
-      grid.append(wrapper);
+      (field.type === "checkbox" ? options : grid).append(wrapper);
       inputs.push({ field, input });
     });
     form.append(grid);
+    if (options.children.length) form.append(createElement("fieldset", { className: "builder-options-group" }, [createElement("legend", { className: "tool-label", text: "Options" }), options]));
+    decoratePanelTitle(container);
     const command = createElement("code", { className: "command-line" });
     const codeBlock = createElement("div", { className: "code-block" }, [createElement("pre", {}, [command]), createCopyButton(() => command.textContent)]);
     const resultArea = createElement("div", {});
