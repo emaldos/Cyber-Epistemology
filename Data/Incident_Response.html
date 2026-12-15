@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Incident Response Checklists | Cyber Epistemology</title>
+<meta name="description" content="Interactive incident response checklists for everyday users and professionals: phishing, stolen passwords, ransomware, account takeover, lost devices, malware, compromised servers, leaked keys and business email compromise. Timestamps, notes and timeline export.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../Manifest.webmanifest">
+<script src="../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../Assets/Style/Site.css">
+<link rel="stylesheet" href="../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../Assets/Style/ReviewedDates.css">
+<link rel="stylesheet" href="../Assets/Style/IncidentResponse.css">
+<script src="../Assets/Script/IncidentResponse.js" defer></script>
+<script src="../Assets/Script/SearchEngine.js" defer></script>
+<script src="../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../Assets/Script/Site.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../" data-section="incident-response" data-prompt="none" data-no-stars>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="2026-12">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-separator">/</span><span>Learn</span><span class="breadcrumb-separator">/</span><span>Incident Response</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../Assets/Icon/IncidentResponse.svg" alt="">
+<div>
+<p class="hero-eyebrow">Learn</p>
+<h1 class="hero-title">Incident Response Checklists</h1>
+</div>
+</div>
+<p class="hero-lead">Something went wrong and you need to know what to do next. Open the playbook that matches, work down the steps and tick them as you go. Each tick is timestamped, so you end up with a timeline you can export for IT, your bank, your insurer or the police.</p>
+<div class="hero-meta"><span class="badge">10 playbooks</span><span class="badge" data-incident-active>Saved in this browser</span><span class="badge">Contain, investigate, recover, report</span><span class="badge" data-reviewed-summary>Reviewed December 2026</span></div>
+<label class="page-filter"><img src="../Assets/Icon/Search.svg" alt=""><input type="search" placeholder="Filter playbooks, for example: ransomware" data-page-filter aria-label="Filter playbooks"><span class="page-filter-count" data-page-filter-count></span></label>
+</section>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<section class="panel" id="how-to-use">
+<h2 class="panel-title">How to Use These Checklists</h2>
+<div class="callout callout-danger"><p><strong>First things first:</strong> if someone is in danger, call your local emergency number. If money is leaving your account, call your bank now, using the number on your card or in the official app. At work, call your IT or security team before you do anything else on this page.</p></div>
+<ul class="checklist">
+<li>Pick the playbook that is closest to what happened. If two fit, start with the one that stops the damage fastest.</li>
+<li>Work through the phases in order. Containing the problem comes before finding out how it happened.</li>
+<li>Tick a step when it is done. The time is recorded, and unticking a step clears it.</li>
+<li>Use the notes box for facts: times, names, reference numbers and what you saw. Never write passwords or codes in it.</li>
+<li>Export the timeline as Markdown or plain text, or print it, when you need to hand it to someone.</li>
+<li>Everything is saved only in this browser and is part of the site backup on <a href="My_Cheat_Sheet.html#your-data">My Cheat Sheet</a>. Export before you clear your browser data.</li>
+<li>The commands shown only read information. Run them only on systems you own or are responsible for.</li>
+</ul>
+<div class="definition-grid incident-phase-grid">
+<div class="definition"><span class="definition-term">1. Contain</span><span class="definition-text">Stop the damage from growing: disconnect, lock accounts, block payments. Keep the evidence while you do it.</span></div>
+<div class="definition"><span class="definition-term">2. Investigate</span><span class="definition-text">Find out what happened, when it started and what was touched, and write it down as you go.</span></div>
+<div class="definition"><span class="definition-term">3. Recover</span><span class="definition-text">Remove the attacker's access, restore from clean backups and close the way they got in.</span></div>
+<div class="definition"><span class="definition-term">4. Report and learn</span><span class="definition-text">Tell the people who need to know, then fix the weakness so it does not happen again.</span></div>
+</div>
+<div class="incident-toolbar">
+<button class="link-button" type="button" data-incident-global="expand-all">Expand all playbooks</button>
+<button class="link-button" type="button" data-incident-global="collapse-all">Collapse all playbooks</button>
+<button class="link-button is-danger" type="button" data-incident-global="reset-all"><img src="../Assets/Icon/Trash.svg" alt="">Reset all checklists</button>
+</div>
+<p class="incident-status" role="status" aria-live="polite" data-incident-status hidden></p>
+</section>
+<section class="panel" id="everyday-playbooks">
+<h2 class="panel-title">Everyday Playbooks</h2>
+<p class="panel-lead">For your own accounts and devices, at home or at work. No special tools needed.</p>
+<div class="incident-list" data-incident-list="everyday"></div>
+<noscript><p class="panel-lead">The interactive checklists need JavaScript. A short version without it is on <a href="Maximum_Security.html#incident-plan">Personal Security: If You Clicked Something</a>.</p></noscript>
+</section>
+<section class="panel" id="professional-playbooks">
+<h2 class="panel-title">Professional Playbooks</h2>
+<p class="panel-lead">First response for administrators and analysts. They do not replace your organization's incident response plan, legal advice or a forensic team.</p>
+<div class="incident-list" data-incident-list="professional"></div>
+<div class="callout callout-warning"><p><strong>Evidence first:</strong> isolate instead of powering off, capture memory and disk before you clean anything, and keep a record of who handled what. See <a href="Glossary.html#term-order-of-volatility">order of volatility</a> and <a href="Glossary.html#term-chain-of-custody">chain of custody</a>.</p></div>
+</section>
+<section class="panel" id="report-to">
+<h2 class="panel-title">Who to Report To</h2>
+<p class="panel-lead">Reporting routes differ by country, so this list names the kind of organization to look for. Find the official site yourself and do not trust contact details from a suspicious message.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Situation</th><th>Report to</th><th>Have ready</th></tr></thead>
+<tbody>
+<tr><td>Money, cards or bank login involved</td><td>Your bank or card issuer first, with the number on the card or in the official app</td><td>Time, amount, recipient details and how you were contacted</td></tr>
+<tr><td>Anything on a work device or work account</td><td>Your IT or security team, by phone or the usual help desk route</td><td>What you clicked or typed, when, and on which device</td></tr>
+<tr><td>Hacked or fake account, scam message</td><td>The platform or provider, through its report or hacked account form</td><td>Account name, links or screenshots of the content</td></tr>
+<tr><td>Fraud, extortion or theft</td><td>The police or your national fraud and cybercrime reporting service</td><td>Your timeline, screenshots, payment records and the device serial number or IMEI</td></tr>
+<tr><td>Ransomware or an attack on an organization</td><td>Your national CERT, CSIRT or cyber security agency, and the police</td><td>Ransom note, indicators, affected systems and what you have done so far</td></tr>
+<tr><td>Personal data of other people exposed</td><td>Your data protection regulator, and the people affected where the law requires it</td><td>What data, how many people, when you became aware and what you did</td></tr>
+<tr><td>A business with cyber insurance</td><td>Your insurer, early, before you hire outside help</td><td>Policy number and a short summary of the incident</td></tr>
+<tr><td>Lost or stolen phone</td><td>Your mobile carrier, then the police</td><td>Phone number, IMEI and the time and place of the loss</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-tip"><p>To find your national team, look in the <a href="https://www.first.org/members/teams/">FIRST member teams list</a> or the European <a href="https://csirtsnetwork.eu/">CSIRTs Network</a>. More tools and country examples are in <a href="Maximum_Security.html#check-report">Personal Security: Check and Report</a>.</p></div>
+</section>
+<section class="panel" id="sources">
+<h2 class="panel-title">Sources and Further Reading</h2>
+<p class="panel-lead">The playbooks follow the guidance below. The wording is our own, so read the originals for the full detail.</p>
+<ul class="checklist incident-source-list">
+<li><a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3</a>: incident response recommendations mapped to the NIST Cybersecurity Framework 2.0.</li>
+<li><a href="https://www.cisa.gov/stopransomware/ransomware-guide">CISA #StopRansomware Guide</a>: prevention good practice and a ransomware response checklist.</li>
+<li><a href="https://www.ncsc.gov.uk/guidance/recovering-a-hacked-account">UK NCSC: Recovering a hacked account</a> and <a href="https://www.ncsc.gov.uk/guidance/hacked-device-action-to-take">Hacked device: action to take</a>, for individuals and families.</li>
+<li><a href="https://www.ncsc.gov.uk/collection/phishing-scams">UK NCSC: Phishing, spot and report scam emails, texts, websites and calls</a>.</li>
+<li><a href="https://www.ncsc.gov.uk/collection/incident-management">UK NCSC: Incident management</a> and <a href="https://www.ncsc.gov.uk/collection/small-business-guidance--response-and-recovery">Small business guide: response and recovery</a>, for organisations.</li>
+<li><a href="https://www.ncsc.gov.uk/guidance/mitigating-malware-and-ransomware-attacks">UK NCSC: Mitigating malware and ransomware attacks</a>.</li>
+<li><a href="https://www.sans.org/white-papers/33901">SANS Incident Handler's Handbook</a>: the six step handling process of preparation, identification, containment, eradication, recovery and lessons learned.</li>
+<li><a href="https://www.enisa.europa.eu/publications/good-practice-guide-for-incident-management">ENISA Good Practice Guide for Incident Management</a> and the <a href="https://www.enisa.europa.eu/topics/eu-incident-response-and-cyber-crisis-management/csirts-network">ENISA page on the CSIRTs Network</a>.</li>
+<li><a href="https://www.nomoreransom.org/">No More Ransom</a>: free decryptors and ransomware identification from police and security companies.</li>
+</ul>
+<div class="button-row"><a class="link-button" href="Maximum_Security.html#incident-plan"><img src="../Assets/Icon/Awareness.svg" alt="">Personal Security</a><a class="link-button" href="System_Files_Info.html"><img src="../Assets/Icon/Folder.svg" alt="">Operating Systems</a><a class="link-button" href="Commands.html"><img src="../Assets/Icon/Terminal.svg" alt="">Commands</a><a class="link-button" href="Glossary.html#term-incident-response"><img src="../Assets/Icon/Glossary.svg" alt="">Glossary</a></div>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Study Planner | Cyber Epistemology</title>
-<meta name="description" content="Build a week by week cyber security study plan for your career track: topics, site pages, where to study, where to practice with CTFs and labs, hours and certification milestones. Export to CSV, Markdown, calendar or PDF.">
+<meta name="description" content="Build a week by week cyber security study plan for your career track: topics, site pages, where to study, where to practice with CTFs and labs, hours and certification milestones. Export to Excel, CSV, Markdown, calendar or PDF.">
 <meta name="theme-color" content="#0a0e17">
 <link rel="icon" href="../Assets/Image/Favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="../Assets/Image/AppleTouchIcon.png">
@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../Assets/Style/ReviewedDates.css">
 <link rel="stylesheet" href="../Assets/Style/StudyPlanner.css">
 <script src="../Assets/Script/StudyPlanData.js" defer></script>
+<script src="../Assets/Script/ExcelWorkbook.js" defer></script>
 <script src="../Assets/Script/StudyPlanner.js" defer></script>
 <script src="../Assets/Script/SearchEngine.js" defer></script>
 <script src="../Assets/Script/ReadingHistory.js" defer></script>
@@ -64,6 +65,7 @@
 <span class="study-progress-text" data-study-progress-text></span>
 </div>
 <div class="button-row study-planner-actions">
+<button class="link-button" type="button" data-study-action="export-excel"><img src="../Assets/Icon/Spreadsheet.svg" alt="">Export Excel (.xlsx)</button>
 <button class="link-button" type="button" data-study-action="export-csv"><img src="../Assets/Icon/Download.svg" alt="">Export CSV</button>
 <button class="link-button" type="button" data-study-action="export-markdown"><img src="../Assets/Icon/Download.svg" alt="">Export Markdown</button>
 <button class="link-button" type="button" data-study-action="export-ics"><img src="../Assets/Icon/Calendar.svg" alt="">Export calendar (.ics)</button>

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Builder | Cyber Epistemology</title>
+<meta name="description" content="Build correct command lines for common security tools from a short form, with every flag explained in plain language and warnings on noisy or risky options. Covers nmap, gobuster, ffuf, hydra, hashcat, john, sqlmap, nikto, curl, openssl, tcpdump, tshark, ssh and netcat. Runs in your browser.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../Manifest.webmanifest">
+<script src="../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../Assets/Style/Site.css">
+<link rel="stylesheet" href="../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../Assets/Style/ReviewedDates.css">
+<link rel="stylesheet" href="../Assets/Style/Utilities.css">
+<link rel="stylesheet" href="../Assets/Style/UtilitiesExtra.css">
+<link rel="stylesheet" href="../Assets/Style/CommandBuilder.css">
+<script src="../Assets/Script/SearchEngine.js" defer></script>
+<script src="../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../Assets/Script/Site.js" defer></script>
+<script src="../Assets/Script/CommandBuilderData.js" defer></script>
+<script src="../Assets/Script/CommandBuilder.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../" data-section="command-builder" data-prompt="none">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="2026-12">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-separator">/</span><span>Tools</span><span class="breadcrumb-separator">/</span><span>Command Builder</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../Assets/Icon/CommandBuilder.svg" alt="">
+<div>
+<p class="hero-eyebrow">Tools</p>
+<h1 class="hero-title">Command Builder</h1>
+</div>
+</div>
+<p class="hero-lead">Pick a tool, fill a short form and get a correct command line with every flag explained in plain language, like an interactive man page. The builder quotes your values safely for the shell and warns you where an option is noisy or risky. Everything runs locally in your browser.</p>
+<div class="hero-meta"><span class="badge">14 tools</span><span class="badge">Flags explained</span><span class="badge">Safe quoting</span><span class="badge">Runs locally</span></div>
+</section>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<div class="callout callout-danger"><p>Only scan or attack systems you own or are explicitly authorized, in writing, to test. These commands send real traffic. Running them against systems you do not have permission to touch is illegal in most places and can cause real damage.</p></div>
+<div class="builder-shell-bar">
+<span class="builder-shell-label">Quoting</span>
+<div class="segmented" role="group" aria-label="Shell quoting style">
+<button class="segmented-button" type="button" data-shell="bash" aria-pressed="true">Bash</button>
+<button class="segmented-button" type="button" data-shell="powershell" aria-pressed="false">PowerShell</button>
+</div>
+<p class="builder-shell-note">When a value you type has spaces or quotes, the builder wraps and escapes it for the shell you pick here. Values without special characters are left as they are.</p>
+</div>
+<section class="panel" id="nmap">
+<h2 class="panel-title">Nmap</h2>
+<p>Host discovery, port scanning and service, version and OS detection. The classic first look at a network or host.</p>
+<div class="builder-links"><a class="link-button" href="https://nmap.org/book/man.html">Nmap reference guide <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#information-gathering">nmap on Kali Tools</a></div>
+<div class="command-builder" data-tool="nmap"></div>
+</section>
+<section class="panel" id="gobuster">
+<h2 class="panel-title">Gobuster</h2>
+<p>Brute force directories and files on a web server (dir mode), or subdomains of a domain (dns mode), from a wordlist.</p>
+<div class="builder-links"><a class="link-button" href="https://github.com/OJ/gobuster">gobuster README <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#web-application-testing">gobuster on Kali Tools</a></div>
+<div class="command-builder" data-tool="gobuster"></div>
+</section>
+<section class="panel" id="ffuf">
+<h2 class="panel-title">ffuf</h2>
+<p>A fast web fuzzer. The FUZZ keyword marks where each wordlist entry goes: a path, a virtual host, or a query parameter. The builder places FUZZ for you.</p>
+<div class="builder-links"><a class="link-button" href="https://github.com/ffuf/ffuf">ffuf README <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#web-application-testing">ffuf on Kali Tools</a></div>
+<div class="command-builder" data-tool="ffuf"></div>
+</section>
+<section class="panel" id="hydra">
+<h2 class="panel-title">Hydra</h2>
+<p>Online password guessing against a network service, using user and password lists. Loud and risky against live accounts.</p>
+<div class="builder-links"><a class="link-button" href="https://github.com/vanhauser-thc/thc-hydra">THC Hydra README <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#password-attacks">hydra on Kali Tools</a></div>
+<div class="command-builder" data-tool="hydra"></div>
+</section>
+<section class="panel" id="hashcat">
+<h2 class="panel-title">Hashcat</h2>
+<p>Offline password cracking on the GPU. Pick the hash mode (-m) that matches your hash and the attack mode (-a). The common hash modes are listed with their numbers.</p>
+<div class="builder-links"><a class="link-button" href="https://hashcat.net/wiki/doku.php?id=hashcat">hashcat wiki <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="https://hashcat.net/wiki/doku.php?id=example_hashes">hash mode list <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#password-attacks">hashcat on Kali Tools</a></div>
+<div class="command-builder" data-tool="hashcat"></div>
+</section>
+<section class="panel" id="john">
+<h2 class="panel-title">John the Ripper</h2>
+<p>Offline password cracking on the CPU, with automatic format detection, wordlists and mangling rules. Use show to read passwords already cracked.</p>
+<div class="builder-links"><a class="link-button" href="https://www.openwall.com/john/doc/">John the Ripper docs <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#password-attacks">john on Kali Tools</a></div>
+<div class="command-builder" data-tool="john"></div>
+</section>
+<section class="panel" id="sqlmap">
+<h2 class="panel-title">sqlmap</h2>
+<p>Automatic detection and exploitation of SQL injection. Point it at a request and set how hard it tries with level and risk.</p>
+<div class="builder-links"><a class="link-button" href="https://github.com/sqlmapproject/sqlmap/wiki/Usage">sqlmap usage wiki <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#database-assessment">sqlmap on Kali Tools</a></div>
+<div class="command-builder" data-tool="sqlmap"></div>
+</section>
+<section class="panel" id="nikto">
+<h2 class="panel-title">Nikto</h2>
+<p>A web server scanner that checks for known dangerous files, outdated software and common misconfigurations. Fast to run and very loud.</p>
+<div class="builder-links"><a class="link-button" href="https://github.com/sullo/nikto/wiki">Nikto wiki <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#vulnerability-analysis">nikto on Kali Tools</a></div>
+<div class="command-builder" data-tool="nikto"></div>
+</section>
+<section class="panel" id="curl">
+<h2 class="panel-title">curl</h2>
+<p>Send HTTP requests from the command line: set the method, headers, body and proxy, and control redirects and certificate checks.</p>
+<div class="builder-links"><a class="link-button" href="https://curl.se/docs/manpage.html">curl man page <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#all-tools">curl on Kali Tools</a></div>
+<div class="command-builder" data-tool="curl"></div>
+</section>
+<section class="panel" id="openssl">
+<h2 class="panel-title">OpenSSL</h2>
+<p>Inspect a TLS server with s_client, make a key and self signed certificate, or hash a file.</p>
+<div class="builder-links"><a class="link-button" href="https://docs.openssl.org/master/man1/">OpenSSL manuals <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#all-tools">openssl on Kali Tools</a></div>
+<div class="command-builder" data-tool="openssl"></div>
+</section>
+<section class="panel" id="tcpdump-tshark">
+<h2 class="panel-title">tcpdump and tshark</h2>
+<p>Capture and read packets. Choose the tool, the interface, a filter, and whether to write to or read from a capture file.</p>
+<div class="builder-links"><a class="link-button" href="https://www.tcpdump.org/manpages/tcpdump.1.html">tcpdump man page <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="https://www.wireshark.org/docs/man-pages/tshark.html">tshark man page <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#sniffing-and-spoofing">tcpdump on Kali Tools</a></div>
+<div class="command-builder" data-tool="tcpdump-tshark"></div>
+</section>
+<section class="panel" id="ssh">
+<h2 class="panel-title">SSH port forwarding</h2>
+<p>Tunnel traffic over SSH: local, remote and dynamic (SOCKS) forwarding, and reaching a host through a jump box.</p>
+<div class="builder-links"><a class="link-button" href="https://man.openbsd.org/ssh">ssh man page <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#all-tools">ssh on Kali Tools</a></div>
+<div class="command-builder" data-tool="ssh"></div>
+</section>
+<section class="panel" id="netcat">
+<h2 class="panel-title">Netcat</h2>
+<p>Open a raw TCP connection: listen, connect, check whether ports are open, or move a file between two hosts.</p>
+<div class="builder-links"><a class="link-button" href="https://nmap.org/ncat/guide/index.html">Ncat user guide <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="Kali_Tools.html#all-tools">netcat on Kali Tools</a></div>
+<div class="command-builder" data-tool="netcat"></div>
+</section>
+<section class="panel" id="shells-and-payloads">
+<h2 class="panel-title">Shells and payloads</h2>
+<p>There is no reverse shell, bind shell or payload generator here, and no shell one-liners, on purpose. Those are easy to copy without understanding and easy to misuse, and good, maintained references already exist. For authorized testing, read the originals and understand what each line does before you run it.</p>
+<div class="callout callout-tip"><p>Generate and run shells only on systems you own or are explicitly authorized to test, in an environment you control.</p></div>
+<div class="builder-links"><a class="link-button" href="https://github.com/swisskyrepo/PayloadsAllTheThings/blob/master/Methodology%20and%20Resources/Reverse%20Shell%20Cheatsheet.md">PayloadsAllTheThings reverse shell cheat sheet <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="https://docs.metasploit.com/docs/using-metasploit/basics/how-to-use-msfvenom.html">Metasploit msfvenom documentation <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a><a class="link-button" href="https://book.hacktricks.wiki/en/generic-hacking/reverse-shells/index.html">HackTricks reverse shells <img src="../Assets/Icon/External.svg" alt="" width="14" height="14"></a></div>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

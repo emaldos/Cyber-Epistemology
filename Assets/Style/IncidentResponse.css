@@ -1,0 +1,58 @@
+.incident-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: var(--space-4); }
+.incident-status { margin: var(--space-3) 0 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-small); border-left: 3px solid var(--color-info); background: var(--color-info-soft); font-size: 0.875rem; color: var(--color-text); }
+.incident-phase-grid { margin-top: var(--space-4); }
+.incident-list { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--radius-medium); border: 1px solid var(--color-border); overflow: clip; }
+.incident-playbook { min-width: 0; border-bottom: 1px solid var(--color-border); background: var(--color-surface); scroll-margin-top: calc(var(--topbar-height) + var(--space-4)); }
+.incident-playbook:last-child { border-bottom: 0; }
+.incident-playbook.is-started { box-shadow: inset 3px 0 0 var(--color-section); }
+.panel .incident-heading { margin: 0; font-size: inherit; font-weight: inherit; letter-spacing: 0; }
+.incident-toggle { display: grid; grid-template-columns: minmax(0, 1fr) auto auto 16px; align-items: center; gap: var(--space-3); width: 100%; min-height: 52px; padding: 12px var(--space-4); border: 0; background: none; color: var(--color-text); text-align: left; cursor: pointer; }
+.incident-toggle:hover { background: var(--color-accent-soft); }
+.incident-toggle:focus-visible { outline-offset: -2px; }
+.incident-playbook.is-open > .incident-heading .incident-toggle { background: var(--color-surface-raised); box-shadow: inset 0 -1px 0 var(--color-border); }
+.incident-title { min-width: 0; font-size: var(--font-size-medium); font-weight: 700; color: var(--color-heading); overflow-wrap: anywhere; }
+.incident-state { display: none; margin: 0; }
+.incident-playbook.is-started .incident-state { display: inline-block; }
+.incident-count { font-family: var(--font-mono); font-size: var(--font-size-small); color: var(--color-text-muted); white-space: nowrap; }
+.incident-chevron { display: inline-flex; }
+.incident-chevron img { width: 14px; height: 14px; transform: rotate(90deg); transition: transform 0.15s ease; }
+.incident-playbook.is-open .incident-chevron img { transform: rotate(-90deg); }
+.incident-body { display: none; padding: var(--space-4); background: var(--color-background); }
+.incident-playbook.is-open > .incident-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.incident-summary { max-width: 90ch; margin: 0; color: var(--color-text-muted); }
+.incident-progress { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.incident-bar { flex: 1 1 200px; height: 8px; border: 0; border-radius: 999px; overflow: hidden; background: var(--color-surface-hover); appearance: none; -webkit-appearance: none; }
+.incident-bar::-webkit-progress-bar { background: var(--color-surface-hover); border-radius: 999px; }
+.incident-bar::-webkit-progress-value { background: var(--color-low); border-radius: 999px; }
+.incident-bar::-moz-progress-bar { background: var(--color-low); border-radius: 999px; }
+.incident-started { flex: 1 1 260px; margin: 0; font-size: var(--font-size-small); color: var(--color-text-muted); }
+.incident-phase { min-width: 0; padding: var(--space-3) var(--space-4); border-radius: var(--radius-medium); border: 1px solid var(--color-border); border-left: 3px solid var(--color-section); background: var(--color-surface); }
+.incident-phase-contain { border-left-color: var(--color-critical); }
+.incident-phase-investigate { border-left-color: var(--color-info); }
+.incident-phase-recover { border-left-color: var(--color-low); }
+.incident-phase-report { border-left-color: var(--color-text-muted); }
+.panel .incident-phase-title { display: flex; align-items: center; gap: var(--space-2); margin: 0 0 var(--space-3); font-family: var(--font-mono); font-size: var(--font-size-small); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-heading); }
+.incident-phase-number { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: var(--radius-small); border: 1px solid var(--color-border-strong); font-size: var(--font-size-tiny); color: var(--color-text-muted); }
+.panel .incident-steps { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.panel .incident-step { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-3); margin: 0; padding: 8px 0; border-top: 1px solid var(--color-border-subtle); }
+.panel .incident-step:first-child { border-top: 0; }
+.incident-step > input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--color-low); cursor: pointer; }
+.incident-step-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.incident-step-text { color: var(--color-text); cursor: pointer; overflow-wrap: anywhere; }
+.incident-step.is-done .incident-step-text { color: var(--color-text-muted); text-decoration: line-through; }
+.incident-command { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 6px; min-width: 0; }
+.incident-command .tag { margin: 3px 0 0; }
+.incident-command .code-cell { flex: 1 1 240px; min-width: 0; }
+.incident-links { margin: 0; font-size: var(--font-size-small); color: var(--color-text-muted); overflow-wrap: anywhere; }
+.incident-links a { text-decoration: underline; }
+.incident-step-time { font-family: var(--font-mono); font-size: var(--font-size-tiny); color: var(--color-low); }
+.incident-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.incident-notes-label { font-family: var(--font-mono); font-size: var(--font-size-tiny); font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--color-text-soft); }
+.incident-notes textarea { width: 100%; min-height: 96px; padding: 10px 12px; border-radius: var(--radius-medium); border: 1px solid var(--color-border-strong); background: var(--color-surface); color: var(--color-text); line-height: 1.5; resize: vertical; }
+.incident-notes textarea::placeholder { color: var(--color-text-soft); opacity: 1; }
+.incident-notes textarea:focus-visible { outline: var(--focus-width) solid var(--color-accent); outline-offset: 2px; }
+.incident-notes-print { display: none; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.button-row.incident-actions { margin-top: 0; }
+.incident-source-list a { overflow-wrap: anywhere; }
+@media (max-width: 640px) { .incident-toggle { grid-template-columns: minmax(0, 1fr) 16px; gap: 4px var(--space-3); padding: 10px 12px; } .incident-title { grid-column: 1; grid-row: 1; } .incident-chevron { grid-column: 2; grid-row: 1 / span 2; } .incident-count { grid-column: 1; grid-row: 2; } .incident-state { grid-column: 1; grid-row: 3; justify-self: start; } .incident-body { padding: 12px; } .incident-phase { padding: 10px 12px; } .incident-actions .link-button { flex: 1 1 auto; justify-content: center; } }
+@media print { .incident-playbook.is-started { box-shadow: none; } .incident-toolbar, .incident-status, .incident-actions, .incident-chevron, .incident-notes textarea, .incident-bar { display: none !important; } .incident-list { border: 0; overflow: visible; } .incident-playbook { break-inside: auto; } .incident-playbook.is-open > .incident-body, .incident-playbook.is-print-target > .incident-body { display: block; padding: 6pt 0; background: none; } .incident-body > * { margin-bottom: 8pt; } .incident-phase { break-inside: avoid; border-color: #999; } .incident-step.is-done .incident-step-text { color: #000; } .incident-step-time { color: #000; } .incident-notes-print { display: block; min-height: 40pt; padding: 6pt; border: 1px solid #999; } .incident-links a { color: #000; } body.incident-printing .hero-lead, body.incident-printing .hero-meta, body.incident-printing .breadcrumb, body.incident-printing .content > .panel:not(:has(.is-print-target)), body.incident-printing .panel:has(.is-print-target) > .panel-title, body.incident-printing .panel:has(.is-print-target) > .panel-lead, body.incident-printing .incident-playbook:not(.is-print-target) { display: none !important; } }

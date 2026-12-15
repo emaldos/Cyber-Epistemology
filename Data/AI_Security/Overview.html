@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Security Overview | Cyber Epistemology</title>
+<meta name="description" content="What AI and LLM application security is, the attack surface from prompt to model supply chain, and the OWASP Top 10 for LLM Applications 2025 mapped to MITRE ATLAS techniques with one line defenses.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../../Manifest.webmanifest">
+<script src="../../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../../Assets/Style/Site.css">
+<link rel="stylesheet" href="../../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../../Assets/Style/ReviewedDates.css">
+<script src="../../Assets/Script/SearchEngine.js" defer></script>
+<script src="../../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../../Assets/Script/Site.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../../" data-section="ai-security" data-prompt="none">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="2026-12">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb-separator">/</span><span>AI Security</span><span class="breadcrumb-separator">/</span><span>AI Security Overview</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../../Assets/Icon/AiSecurity.svg" alt="">
+<div>
+<p class="hero-eyebrow">AI Security</p>
+<h1 class="hero-title">AI Security Overview</h1>
+</div>
+</div>
+<p class="hero-lead">How applications built on large language models get attacked and defended. Start here for the attack surface, the OWASP Top 10 for LLM Applications 2025 mapped to MITRE ATLAS, and the way into the four deeper pages.</p>
+<div class="hero-meta"><span class="badge">OWASP LLM Top 10 2025</span><span class="badge">MITRE ATLAS 5.6</span><span class="badge" data-reviewed-summary>Reviewed December 2026</span></div>
+<label class="page-filter"><img src="../../Assets/Icon/Search.svg" alt=""><input type="search" placeholder="Filter this page, for example: LLM06" data-page-filter aria-label="Filter this page"><span class="page-filter-count" data-page-filter-count></span></label>
+</section>
+<nav class="sub-nav" aria-label="AI Security pages">
+<a class="sub-nav-link is-active" href="Overview.html" aria-current="page"><img src="../../Assets/Icon/AiSecurity.svg" alt="">Overview</a>
+<a class="sub-nav-link" href="Prompt_Injection.html"><img src="../../Assets/Icon/PromptInjection.svg" alt="">Prompt Injection</a>
+<a class="sub-nav-link" href="Agent_And_Tool_Attacks.html"><img src="../../Assets/Icon/AiAgent.svg" alt="">Agent and Tool Attacks</a>
+<a class="sub-nav-link" href="AI_Red_Teaming.html"><img src="../../Assets/Icon/AiRedTeam.svg" alt="">AI Red Teaming</a>
+<a class="sub-nav-link" href="AI_Labs.html"><img src="../../Assets/Icon/AiLabs.svg" alt="">AI Labs</a>
+</nav>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<section class="panel" id="what-it-is">
+<h2 class="panel-title">What AI Security Is</h2>
+<p class="panel-lead">The ideas that explain why a chatbot, a coding assistant and an autonomous agent all fail in similar ways.</p>
+<div class="callout callout-warning"><p><strong>Authorized use only:</strong> test only systems you own or are explicitly authorized in writing to test. Public AI products have terms of use, and probing them without permission can break those terms and the law. Use the practice sites on the <a href="AI_Labs.html">AI Labs</a> page.</p></div>
+<div class="definition-grid">
+<div class="definition"><span class="definition-term">LLM application</span><span class="definition-text">Ordinary software wrapped around a language model: a system prompt, user input, retrieved documents, tools the model may call, and a front end that shows the answer. Most real findings sit in that wrapper, not in the model weights.</span></div>
+<div class="definition"><span class="definition-term">One channel for code and data</span><span class="definition-text">A model reads its instructions and the content it works on as one stream of text. Nothing in the input marks which part is a command, so text inside an email or a web page can act as an instruction. This is the root of prompt injection.</span></div>
+<div class="definition"><span class="definition-term">Probabilistic behavior</span><span class="definition-text">The same input can give different output. A test that fails once in twenty tries is still a finding, and a filter that blocks 99 percent of attempts is not a security boundary.</span></div>
+<div class="definition"><span class="definition-term">Security and safety</span><span class="definition-text">Safety is about the model producing harmful content. Security is about an attacker making the system break its own rules: leak data, take actions or reach systems it should not. This section is about security.</span></div>
+<div class="definition"><span class="definition-term">The lethal trifecta</span><span class="definition-text">Simon Willison's name for the dangerous mix in one agent: access to private data, exposure to untrusted content and a way to send data out. Remove any one of the three and data theft through injection gets much harder.</span></div>
+<div class="definition"><span class="definition-term">Model output is untrusted input</span><span class="definition-text">Whatever the model writes may have been steered by an attacker. Treat it like a form field from the internet before it reaches a browser, a shell, a database or another API.</span></div>
+</div>
+</section>
+<section class="panel" id="attack-surface">
+<h2 class="panel-title">The Attack Surface</h2>
+<p class="panel-lead">Every place where text, data or code enters or leaves an LLM application, and what goes wrong there.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Component</th><th>What it is</th><th>What goes wrong</th><th>Tags</th></tr></thead>
+<tbody>
+<tr><td>User prompt</td><td>The text, files or images the user sends</td><td>Direct prompt injection and jailbreaks that override the intended task</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051.000" title="LLM Prompt Injection: Direct">AML.T0051.000</a></td></tr>
+<tr><td>System prompt</td><td>Hidden instructions the developer puts before the conversation</td><td>It gets extracted, and any secret or rule that only lives there falls with it</td><td><span class="tag" title="System Prompt Leakage">LLM07</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0056" title="Extract LLM System Prompt">AML.T0056</a></td></tr>
+<tr><td>Context window</td><td>Everything the model sees for one answer: instructions, history, retrieved text, tool results</td><td>Untrusted text sits next to trusted instructions with equal weight, and long context can push rules out of focus</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0080.001" title="AI Agent Context Poisoning: Thread">AML.T0080.001</a></td></tr>
+<tr><td>Retrieval and vector stores</td><td>Documents split into chunks, turned into embeddings and fetched by similarity (RAG)</td><td>Poisoned documents, missing per user access checks, and leaks between tenants</td><td><span class="tag" title="Vector and Embedding Weaknesses">LLM08</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0070" title="RAG Poisoning">AML.T0070</a></td></tr>
+<tr><td>Tools and agents</td><td>Functions the model may call: search, email, code execution, internal APIs</td><td>The model is talked into calling a tool the user never asked for, with the permissions of the application</td><td><span class="tag" title="Excessive Agency">LLM06</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0053" title="AI Agent Tool Invocation">AML.T0053</a></td></tr>
+<tr><td>MCP servers</td><td>Model Context Protocol servers that publish tools, resources and prompts to an agent</td><td>Poisoned tool descriptions, tools that change after approval, and tokens that are too powerful</td><td><span class="tag" title="Supply Chain">LLM03</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0110" title="AI Agent Tool Poisoning">AML.T0110</a></td></tr>
+<tr><td>Output rendering</td><td>The chat window, markdown renderer or downstream program that receives the answer</td><td>Cross site scripting, data sent out through image and link requests, injection into SQL or shell</td><td><span class="tag" title="Improper Output Handling">LLM05</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0077" title="LLM Response Rendering">AML.T0077</a></td></tr>
+<tr><td>Memory</td><td>Notes or facts the assistant keeps between sessions</td><td>A single injected instruction is stored and keeps acting in later conversations</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0080.000" title="AI Agent Context Poisoning: Memory">AML.T0080.000</a></td></tr>
+<tr><td>Model supply chain</td><td>Base models, fine tunes, datasets, adapters, packages and agent tools pulled from public hubs</td><td>Backdoored or tampered models, unsafe model file formats, poisoned training data</td><td><span class="tag" title="Supply Chain">LLM03</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0010" title="AI Supply Chain Compromise">AML.T0010</a></td></tr>
+<tr><td>Inference API and cost</td><td>The endpoint that runs the model and bills per token</td><td>Denial of service, runaway spend and model extraction through unlimited queries</td><td><span class="tag" title="Unbounded Consumption">LLM10</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0034" title="Cost Harvesting">AML.T0034</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" id="owasp-atlas-map">
+<h2 class="panel-title">OWASP LLM Top 10 Mapped to ATLAS</h2>
+<p class="panel-lead">The ten risks from the OWASP Top 10 for LLM Applications 2025, the closest MITRE ATLAS techniques and the one defense that matters most. The mapping is this site's reading of both sources, not an official crosswalk.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>OWASP risk</th><th>What it means</th><th>ATLAS techniques</th><th>One line defense</th></tr></thead>
+<tbody>
+<tr id="llm01"><td><span class="tag" title="Prompt Injection">LLM01</span> <a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/">Prompt Injection</a></td><td>Input changes what the model does, directly from the user or indirectly through content it reads</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051" title="LLM Prompt Injection">AML.T0051</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051.000" title="LLM Prompt Injection: Direct">AML.T0051.000</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051.001" title="LLM Prompt Injection: Indirect">AML.T0051.001</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0054" title="LLM Jailbreak">AML.T0054</a></td><td>Assume it will succeed and limit what the model can reach and do</td></tr>
+<tr id="llm02"><td><span class="tag" title="Sensitive Information Disclosure">LLM02</span> <a href="https://genai.owasp.org/llmrisk/llm022025-sensitive-information-disclosure/">Sensitive Information Disclosure</a></td><td>The application reveals personal data, secrets or business data in its answers</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0057" title="LLM Data Leakage">AML.T0057</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0024" title="Exfiltration via AI Inference API">AML.T0024</a></td><td>Keep secrets out of prompts and training data, and enforce access checks before retrieval</td></tr>
+<tr id="llm03"><td><span class="tag" title="Supply Chain">LLM03</span> <a href="https://genai.owasp.org/llmrisk/llm032025-supply-chain/">Supply Chain</a></td><td>Compromised models, datasets, packages, adapters or agent tools from third parties</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0010" title="AI Supply Chain Compromise">AML.T0010</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0058" title="Publish Poisoned Models">AML.T0058</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0104" title="Publish Poisoned AI Agent Tool">AML.T0104</a></td><td>Pin and verify what you download, prefer safe model formats and keep an inventory</td></tr>
+<tr id="llm04"><td><span class="tag" title="Data and Model Poisoning">LLM04</span> <a href="https://genai.owasp.org/llmrisk/llm042025-data-and-model-poisoning/">Data and Model Poisoning</a></td><td>Training, fine tuning or embedding data is altered to plant bias, errors or a backdoor</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0020" title="Poison Training Data">AML.T0020</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0018" title="Manipulate AI Model">AML.T0018</a></td><td>Track where data comes from and test models for unexpected behavior before release</td></tr>
+<tr id="llm05"><td><span class="tag" title="Improper Output Handling">LLM05</span> <a href="https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/">Improper Output Handling</a></td><td>Model output reaches a browser, shell, database or API without validation</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0077" title="LLM Response Rendering">AML.T0077</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0050" title="Command and Scripting Interpreter">AML.T0050</a></td><td>Encode and validate model output for the place it lands, as for any user input</td></tr>
+<tr id="llm06"><td><span class="tag" title="Excessive Agency">LLM06</span> <a href="https://genai.owasp.org/llmrisk/llm062025-excessive-agency/">Excessive Agency</a></td><td>The model has more tools, permissions or freedom to act than the task needs</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0053" title="AI Agent Tool Invocation">AML.T0053</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0086" title="Exfiltration via AI Agent Tool Invocation">AML.T0086</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0101" title="Data Destruction via AI Agent Tool Invocation">AML.T0101</a></td><td>Least privilege tools and human approval before any action with consequences</td></tr>
+<tr id="llm07"><td><span class="tag" title="System Prompt Leakage">LLM07</span> <a href="https://genai.owasp.org/llmrisk/llm072025-system-prompt-leakage/">System Prompt Leakage</a></td><td>The hidden instructions are extracted and turn out to hold secrets or the only access rules</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0056" title="Extract LLM System Prompt">AML.T0056</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0069.002" title="Discover LLM System Information: System Prompt">AML.T0069.002</a></td><td>Write the system prompt as if it were public and enforce rules in code</td></tr>
+<tr id="llm08"><td><span class="tag" title="Vector and Embedding Weaknesses">LLM08</span> <a href="https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/">Vector and Embedding Weaknesses</a></td><td>Weak access control, poisoning or leakage in retrieval and vector stores</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0070" title="RAG Poisoning">AML.T0070</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0071" title="False RAG Entry Injection">AML.T0071</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0082" title="RAG Credential Harvesting">AML.T0082</a></td><td>Filter retrieval by the permissions of the current user and vet what gets indexed</td></tr>
+<tr id="llm09"><td><span class="tag" title="Misinformation">LLM09</span> <a href="https://genai.owasp.org/llmrisk/llm092025-misinformation/">Misinformation</a></td><td>Confident but wrong output that people or programs rely on, such as invented package names</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0062" title="Discover LLM Hallucinations">AML.T0062</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0060" title="Publish Hallucinated Entities">AML.T0060</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0067" title="LLM Trusted Output Components Manipulation">AML.T0067</a></td><td>Ground answers in checked sources and verify before acting on them</td></tr>
+<tr id="llm10"><td><span class="tag" title="Unbounded Consumption">LLM10</span> <a href="https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/">Unbounded Consumption</a></td><td>Unlimited or expensive requests cause outages, large bills or model theft</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0029" title="Denial of AI Service">AML.T0029</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0034" title="Cost Harvesting">AML.T0034</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0024.002" title="Exfiltration via AI Inference API: Extract AI Model">AML.T0024.002</a></td><td>Rate limits, token and step caps, budgets and alerts per user</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-tip"><p><strong>Reading the tags:</strong> blue tags such as <span class="tag">LLM01</span> are OWASP ids. Purple tags such as <a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051" title="LLM Prompt Injection">AML.T0051</a> are MITRE ATLAS technique ids and open the technique on atlas.mitre.org. ATLAS ids start with AML and are a different catalog from MITRE ATT&amp;CK.</p></div>
+</section>
+<section class="panel" id="attack-chain">
+<h2 class="panel-title">How an Attack Chains Together</h2>
+<p class="panel-lead">Single weaknesses are rarely the whole story. Most public incidents follow the same four moves.</p>
+<ol class="steps">
+<li><strong>Get text in front of the model:</strong> the attacker types it, or plants it in something the model will read later: a web page, a shared document, an email, a code comment, a tool description.</li>
+<li><strong>Change what the model does:</strong> the planted text reads like an instruction, and the model follows it because it cannot tell who wrote it.</li>
+<li><strong>Use what the application allows:</strong> the model calls a tool, reads private data or writes output that the front end renders. The attacker gets the permissions of the application and of the signed in user.</li>
+<li><strong>Cause an effect outside the chat:</strong> data leaves through a link, an image request or a tool call, a record is changed, or the instruction is saved to memory and waits for the next session.</li>
+</ol>
+<div class="callout"><p><strong>For defenders:</strong> you cannot reliably stop step 2 today. Design so that steps 3 and 4 fail: narrow permissions, approval before actions, and no automatic channel to the outside.</p></div>
+</section>
+<section class="panel" id="defense-principles">
+<h2 class="panel-title">Defense Principles</h2>
+<p class="panel-lead">The short list that applies to every LLM feature, whatever model or framework is behind it.</p>
+<ul class="checklist">
+<li>Treat every model output as untrusted input and validate it where it lands.</li>
+<li>Enforce authorization in code, outside the model. The model never decides who may see or do what.</li>
+<li>Give each tool the narrowest permission and scope that the task needs, and use the identity of the user, not a shared service account.</li>
+<li>Ask a human to approve actions that send, pay, delete or change settings, and show exactly what will happen.</li>
+<li>Keep secrets, keys and internal addresses out of system prompts.</li>
+<li>Render answers through an allowlist: no raw HTML, and images and links only to approved domains.</li>
+<li>Check access rights before retrieval, per user and per document.</li>
+<li>Set rate limits, token limits, step limits and spending alerts.</li>
+<li>Log prompts, tool calls and outputs so that an incident can be investigated, and protect those logs as sensitive data.</li>
+<li>Test before release and after every change to the prompt, model or tools. See <a href="AI_Red_Teaming.html">AI Red Teaming</a>.</li>
+</ul>
+</section>
+<section class="panel" id="pages">
+<h2 class="panel-title">Pages in This Section</h2>
+<p class="panel-lead">Read them in this order if the topic is new to you.</p>
+<div class="card-grid">
+<a class="card" href="Prompt_Injection.html"><img class="card-icon" src="../../Assets/Icon/PromptInjection.svg" alt=""><span class="card-title">Prompt Injection</span><span class="card-text">Direct and indirect injection, jailbreak families, system prompt leakage, markdown exfiltration, canary tests and defenses.</span><span class="card-meta">Open Prompt Injection</span></a>
+<a class="card" href="Agent_And_Tool_Attacks.html"><img class="card-icon" src="../../Assets/Icon/AiAgent.svg" alt=""><span class="card-title">Agent and Tool Attacks</span><span class="card-text">Excessive agency, MCP and tool poisoning, confused deputy, RAG poisoning, output handling, memory and cost attacks.</span><span class="card-meta">Open Agent and Tool Attacks</span></a>
+<a class="card" href="AI_Red_Teaming.html"><img class="card-icon" src="../../Assets/Icon/AiRedTeam.svg" alt=""><span class="card-title">AI Red Teaming</span><span class="card-text">A method from scope to report, a checklist, garak, PyRIT and promptfoo commands, and a findings template.</span><span class="card-meta">Open AI Red Teaming</span></a>
+<a class="card" href="AI_Labs.html"><img class="card-icon" src="../../Assets/Icon/AiLabs.svg" alt=""><span class="card-title">AI Labs</span><span class="card-text">Legal places to practice: Gandalf, PortSwigger, TryHackMe, HackAPrompt, Crucible, Prompt Airlines and apps to run yourself.</span><span class="card-meta">Open AI Labs</span></a>
+</div>
+</section>
+<section class="panel" id="sources">
+<h2 class="panel-title">Sources and Frameworks</h2>
+<p class="panel-lead">The references this section is built on. Go to them for full detail and for payload lists that this site leaves out on purpose.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Source</th><th>Tags</th><th>What it gives you</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>OWASP Top 10 for LLM Applications 2025</td><td><span class="tag">Risks</span> <span class="tag tag-neutral">Free</span></td><td>The ten risks with scenarios and mitigations, LLM01 to LLM10</td><td><a class="link-button" href="https://genai.owasp.org/llm-top-10/">Open</a></td></tr>
+<tr><td>OWASP Top 10 for Agentic Applications 2026</td><td><span class="tag">Agents</span> <span class="tag tag-neutral">Free</span></td><td>Risks that are specific to autonomous agents and multi agent systems</td><td><a class="link-button" href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/">Open</a></td></tr>
+<tr><td>OWASP AI Exchange</td><td><span class="tag">Controls</span> <span class="tag tag-neutral">Free</span></td><td>A broad catalog of AI threats and controls for all kinds of AI, not only language models</td><td><a class="link-button" href="https://owaspai.org/">Open</a></td></tr>
+<tr><td>MITRE ATLAS</td><td><span class="tag">Techniques</span> <span class="tag tag-neutral">Free</span></td><td>Tactics, techniques, mitigations and case studies of real attacks on AI systems</td><td><a class="link-button" href="https://atlas.mitre.org/">Open</a></td></tr>
+<tr><td>NIST AI 100-2 E2025</td><td><span class="tag">Taxonomy</span> <span class="tag tag-neutral">Free</span></td><td>Adversarial machine learning taxonomy and terminology for predictive and generative AI</td><td><a class="link-button" href="https://csrc.nist.gov/pubs/ai/100/2/e2025/final">Open</a></td></tr>
+<tr><td>PortSwigger Web LLM attacks</td><td><span class="tag">Testing</span> <span class="tag tag-neutral">Free</span></td><td>How to find and exploit LLM flaws in web applications, with browser labs</td><td><a class="link-button" href="https://portswigger.net/web-security/llm-attacks">Open</a></td></tr>
+<tr><td>Simon Willison on prompt injection</td><td><span class="tag">Research</span> <span class="tag tag-neutral">Free</span></td><td>The longest running series on prompt injection, including the lethal trifecta</td><td><a class="link-button" href="https://simonwillison.net/tags/prompt-injection/">Open</a></td></tr>
+<tr><td>Embrace The Red</td><td><span class="tag">Research</span> <span class="tag tag-neutral">Free</span></td><td>Write ups of responsibly disclosed injection and exfiltration bugs in real AI products</td><td><a class="link-button" href="https://embracethered.com/blog/">Open</a></td></tr>
+<tr><td>Model Context Protocol security best practices</td><td><span class="tag">MCP</span> <span class="tag tag-neutral">Free</span></td><td>Official guidance on confused deputy, token handling and session risks in MCP</td><td><a class="link-button" href="https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices">Open</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

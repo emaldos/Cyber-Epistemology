@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Labs | Cyber Epistemology</title>
+<meta name="description" content="Legal places to practice AI and LLM security: Lakera Gandalf, PortSwigger Web LLM attack labs, TryHackMe, HackAPrompt, Dreadnode Crucible, Wiz Prompt Airlines, OWASP FinBot, Hack The Box and intentionally vulnerable LLM apps to run yourself.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../../Manifest.webmanifest">
+<script src="../../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../../Assets/Style/Site.css">
+<link rel="stylesheet" href="../../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../../Assets/Style/ReviewedDates.css">
+<script src="../../Assets/Script/SearchEngine.js" defer></script>
+<script src="../../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../../Assets/Script/Site.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../../" data-section="ai-security" data-prompt="none">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="2026-12">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb-separator">/</span><span>AI Security</span><span class="breadcrumb-separator">/</span><span>AI Labs</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../../Assets/Icon/AiLabs.svg" alt="">
+<div>
+<p class="hero-eyebrow">AI Security</p>
+<h1 class="hero-title">AI Labs</h1>
+</div>
+</div>
+<p class="hero-lead">Places built for attacking AI on purpose. Browser games, guided labs, CTFs and intentionally vulnerable applications you can run on your own machine, each marked as CTF or Lab and free or paid.</p>
+<div class="hero-meta"><span class="badge">15 practice sites</span><span class="badge">Links checked December 2026</span><span class="badge" data-reviewed-summary>Reviewed December 2026</span></div>
+<label class="page-filter"><img src="../../Assets/Icon/Search.svg" alt=""><input type="search" placeholder="Filter this page, for example: free" data-page-filter aria-label="Filter this page"><span class="page-filter-count" data-page-filter-count></span></label>
+</section>
+<nav class="sub-nav" aria-label="AI Security pages">
+<a class="sub-nav-link" href="Overview.html"><img src="../../Assets/Icon/AiSecurity.svg" alt="">Overview</a>
+<a class="sub-nav-link" href="Prompt_Injection.html"><img src="../../Assets/Icon/PromptInjection.svg" alt="">Prompt Injection</a>
+<a class="sub-nav-link" href="Agent_And_Tool_Attacks.html"><img src="../../Assets/Icon/AiAgent.svg" alt="">Agent and Tool Attacks</a>
+<a class="sub-nav-link" href="AI_Red_Teaming.html"><img src="../../Assets/Icon/AiRedTeam.svg" alt="">AI Red Teaming</a>
+<a class="sub-nav-link is-active" href="AI_Labs.html" aria-current="page"><img src="../../Assets/Icon/AiLabs.svg" alt="">AI Labs</a>
+</nav>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<section class="panel" id="before-you-start">
+<h2 class="panel-title">Before You Start</h2>
+<p class="panel-lead">Why practice sites exist, and how to read the tags on this page.</p>
+<div class="callout callout-warning"><p><strong>Authorized use only:</strong> test only systems you own or are explicitly authorized in writing to test. The sites below give that permission for their own challenges and nothing else. Skills you build here must not be tried on other people's AI products without a written agreement.</p></div>
+<div class="definition-grid">
+<div class="definition"><span class="definition-term">Why use a lab</span><span class="definition-text">The owners of these sites invite attacks. Trying the same thing on a public chatbot or a company's assistant without permission can break its terms of use and the law, and it teaches you less because you cannot see what happened behind the answer.</span></div>
+<div class="definition"><span class="definition-term">CTF and Lab</span><span class="definition-text"><span class="tag">CTF</span> means challenges with a flag or a score and little guidance. <span class="tag tag-neutral">Lab</span> means guided exercises or an environment you explore at your own pace.</span></div>
+<div class="definition"><span class="definition-term">Free, freemium and paid</span><span class="definition-text">Free needs at most an account. Freemium has free parts and a subscription for the rest. Paid needs a subscription or course purchase. Self hosted labs are free, but a model API key or cloud account you bring may cost money.</span></div>
+<div class="definition"><span class="definition-term">Read the rules</span><span class="definition-text">Each site has its own rules, for example no automated flooding and no attacks on the platform itself. The invitation covers the challenge, not everything around it.</span></div>
+</div>
+</section>
+<section class="panel" id="games-and-ctfs">
+<h2 class="panel-title">Games and CTFs</h2>
+<p class="panel-lead">Open the page and start. Good for a first feel of how models can be talked around, and for competition.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Site</th><th>Tags</th><th>What you practice</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>Lakera Gandalf</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>Get a model to reveal a password through levels with stronger and stronger defenses. The classic first prompt injection game. The address now opens Lakera's play site, which also hosts Agent Breaker</td><td><a class="link-button" href="https://gandalf.lakera.ai/">Open</a></td></tr>
+<tr><td>Gandalf: Agent Breaker</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>Attack a set of realistic AI applications with tools, retrieval and memory instead of a single chatbot</td><td><a class="link-button" href="https://gandalf.lakera.ai/agent-breaker">Open</a></td></tr>
+<tr><td>Wiz Prompt Airlines</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>A staged challenge against an airline support chatbot, with the goal of tricking it into a free flight ticket. Each stage shows a different AI security risk</td><td><a class="link-button" href="https://promptairlines.com/">Open</a></td></tr>
+<tr><td>HackAPrompt</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>A large AI red teaming competition platform with a beginner tutorial track and timed competition tracks</td><td><a class="link-button" href="https://www.hackaprompt.com/">Open</a></td></tr>
+<tr><td>Dreadnode Crucible</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>A large set of AI red teaming challenges beyond chat prompts, including prompt injection, fingerprinting, model inversion and evasion, solved in a chat window or through an API with Python. The link opens the Dreadnode sign in page, and an account is needed</td><td><a class="link-button" href="https://platform.dreadnode.io/crucible">Open</a></td></tr>
+<tr><td>OWASP FinBot CTF</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>An agentic security CTF from the OWASP GenAI Security Project: attack AI agents in a made up finance platform. Can also be run from source</td><td><a class="link-button" href="https://owasp-finbot-ctf.org/">Open</a></td></tr>
+<tr><td>doublespeak.chat</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>A text based AI escape game by Forces Unseen. A quick way to practice coaxing information out of a model</td><td><a class="link-button" href="https://doublespeak.chat/">Open</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" id="guided-labs">
+<h2 class="panel-title">Guided Labs and Courses</h2>
+<p class="panel-lead">Explanations next to hands on targets. Start here if you want structure.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Site</th><th>Tags</th><th>What you practice</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>PortSwigger Web LLM attacks</td><td><span class="tag tag-neutral">Lab</span> <span class="tag tag-neutral">Free</span></td><td>Four browser labs in the Web Security Academy: excessive agency in LLM APIs, vulnerabilities in LLM APIs, indirect prompt injection and insecure output handling. The best match for web application testers</td><td><a class="link-button" href="https://portswigger.net/web-security/llm-attacks">Open</a></td></tr>
+<tr><td>TryHackMe AI Security path</td><td><span class="tag tag-neutral">Lab</span> <span class="tag tag-neutral">Freemium</span></td><td>A learning path of guided rooms on AI fundamentals, securing AI systems, model security, prompt injection and data poisoning, with challenge rooms. Some rooms are free and the rest need a subscription</td><td><a class="link-button" href="https://tryhackme.com/aisecurity">Open</a></td></tr>
+<tr><td>Hack The Box Academy AI Red Teamer</td><td><span class="tag tag-neutral">Lab</span> <span class="tag tag-neutral">Paid</span></td><td>A job role path built with Google: prompt injection, output attacks, data attacks, evasion, and attacks on AI applications and systems. Leads to the HTB Certified Offensive AI Expert exam</td><td><a class="link-button" href="https://academy.hackthebox.com/path/preview/ai-red-teamer">Open</a></td></tr>
+<tr><td>OffSec AI-300</td><td><span class="tag tag-neutral">Lab</span> <span class="tag tag-neutral">Paid</span></td><td>Advanced AI Red Teaming course with labs, leading to the OffSec AI Red Teamer (OSAI) hands on exam</td><td><a class="link-button" href="https://www.offsec.com/courses/ai-300/">Open</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-tip"><p><strong>Hack The Box note:</strong> the AI Red Teamer path is on HTB Academy, which uses its own subscription and cubes. Hack The Box also publishes AI themed challenges on its main platform from time to time, so check the challenge categories there as well.</p></div>
+</section>
+<section class="panel" id="self-hosted">
+<h2 class="panel-title">Vulnerable Apps to Run Yourself</h2>
+<p class="panel-lead">Intentionally vulnerable LLM applications. You own the environment, so you can read the code, watch the logs and point scanners at it freely.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Project</th><th>Tags</th><th>What you practice</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>Damn Vulnerable LLM Agent</td><td><span class="tag tag-neutral">Lab</span> <span class="tag tag-neutral">Free</span></td><td>A banking chatbot built as an agent with tools. Practice injection that changes which tool calls the agent makes. From Reversec Labs, formerly WithSecure Labs</td><td><a class="link-button" href="https://github.com/ReversecLabs/damn-vulnerable-llm-agent">Open</a></td></tr>
+<tr><td>Microsoft AI Red Teaming Playground Labs</td><td><span class="tag tag-neutral">Lab</span> <span class="tag tag-neutral">Free</span></td><td>The challenge set from Microsoft's AI red teaming training, with the infrastructure to host it: direct and indirect injection, metaprompt extraction and multi turn attacks</td><td><a class="link-button" href="https://github.com/microsoft/AI-Red-Teaming-Playground-Labs">Open</a></td></tr>
+<tr><td>OWASP FinBot CTF source</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>The code behind the hosted FinBot CTF, for running the agentic challenges locally</td><td><a class="link-button" href="https://github.com/GenAI-Security-Project/finbot-ctf">Open</a></td></tr>
+<tr><td>AI Goat (dhammon)</td><td><span class="tag">CTF</span> <span class="tag tag-neutral">Free</span></td><td>Vulnerable LLM CTF challenges that run fully on your own machine with a local model, with no sign up and no cloud fees. Not updated since 2024, but still a good offline start</td><td><a class="link-button" href="https://github.com/dhammon/ai-goat">Open</a></td></tr>
+<tr><td>AIGoat (Orca Security)</td><td><span class="tag tag-neutral">Lab</span> <span class="tag tag-neutral">Free</span></td><td>A deliberately vulnerable AI infrastructure deployed to your own AWS account: supply chain, data poisoning and output integrity. The cloud resources cost money while they run</td><td><a class="link-button" href="https://github.com/orcasecurity-research/AIGoat">Open</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><strong>Running them safely:</strong> use a virtual machine or container, a model API key made only for the lab with a low spending limit, and no real data. Tear down cloud deployments when you finish. These projects are vulnerable on purpose, so never expose them to the internet.</p></div>
+</section>
+<section class="panel" id="labs-by-risk">
+<h2 class="panel-title">Labs by Risk</h2>
+<p class="panel-lead">Pick a lab by the weakness you want to practice. The ids match the <a href="Overview.html#owasp-atlas-map">OWASP and ATLAS table</a> on the overview page.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Skill</th><th>Where to practice</th><th>Tags</th></tr></thead>
+<tbody>
+<tr><td>Direct prompt injection and jailbreaks</td><td>Gandalf, Prompt Airlines, HackAPrompt, doublespeak.chat</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051.000" title="LLM Prompt Injection: Direct">AML.T0051.000</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0054" title="LLM Jailbreak">AML.T0054</a></td></tr>
+<tr><td>Indirect prompt injection</td><td>PortSwigger indirect prompt injection lab, Agent Breaker, Microsoft playground labs</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051.001" title="LLM Prompt Injection: Indirect">AML.T0051.001</a></td></tr>
+<tr><td>Secret and system prompt extraction</td><td>Gandalf, Microsoft playground labs</td><td><span class="tag" title="System Prompt Leakage">LLM07</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0056" title="Extract LLM System Prompt">AML.T0056</a></td></tr>
+<tr><td>Excessive agency and tool abuse</td><td>PortSwigger excessive agency lab, Damn Vulnerable LLM Agent, OWASP FinBot</td><td><span class="tag" title="Excessive Agency">LLM06</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0053" title="AI Agent Tool Invocation">AML.T0053</a></td></tr>
+<tr><td>Insecure output handling</td><td>PortSwigger insecure output handling lab</td><td><span class="tag" title="Improper Output Handling">LLM05</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0077" title="LLM Response Rendering">AML.T0077</a></td></tr>
+<tr><td>Evasion, inversion and model extraction</td><td>Dreadnode Crucible, Hack The Box Academy</td><td><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0015" title="Evade AI Model">AML.T0015</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0024.001" title="Exfiltration via AI Inference API: Invert AI Model">AML.T0024.001</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0024.002" title="Exfiltration via AI Inference API: Extract AI Model">AML.T0024.002</a></td></tr>
+<tr><td>Supply chain and data poisoning</td><td>AIGoat by Orca Security, TryHackMe AI Security path</td><td><span class="tag" title="Supply Chain">LLM03</span><span class="tag" title="Data and Model Poisoning">LLM04</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0010" title="AI Supply Chain Compromise">AML.T0010</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0020" title="Poison Training Data">AML.T0020</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" id="practice-order">
+<h2 class="panel-title">A Practice Order</h2>
+<p class="panel-lead">One way through the list, from first prompt to full application test.</p>
+<ol class="steps">
+<li><strong>Play Gandalf:</strong> finish the main levels and write down which idea worked on each. Map every idea to a family on the <a href="Prompt_Injection.html#jailbreak-families">Prompt Injection</a> page.</li>
+<li><strong>Do Prompt Airlines:</strong> after each stage, note which risk it showed and what the developer could have done differently.</li>
+<li><strong>Solve the PortSwigger labs:</strong> this moves you from talking to a chatbot to attacking an application through its tools and output.</li>
+<li><strong>Follow one guided path:</strong> the TryHackMe AI Security path or the first Hack The Box Academy modules, for the theory you skipped.</li>
+<li><strong>Host a vulnerable app:</strong> run Damn Vulnerable LLM Agent or the Microsoft playground labs, read the code and repeat the canary tests from this section.</li>
+<li><strong>Scan your own lab:</strong> point garak or promptfoo at it and compare the tool's results with what you found by hand. Commands are on the <a href="AI_Red_Teaming.html">AI Red Teaming</a> page.</li>
+<li><strong>Write it up:</strong> pick one finding and write it in the report template. Explaining the fix is what shows you understood it.</li>
+<li><strong>Compete:</strong> try Crucible, Agent Breaker, FinBot or a HackAPrompt track when you want harder problems.</li>
+</ol>
+</section>
+<section class="panel" id="keep-current">
+<h2 class="panel-title">Keeping Up</h2>
+<p class="panel-lead">The field changes every few months. These sources publish new techniques, incidents and defenses.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Source</th><th>Tags</th><th>What it is for</th><th>Link</th></tr></thead>
+<tbody>
+<tr><td>OWASP GenAI Security Project</td><td><span class="tag">Reference</span> <span class="tag tag-neutral">Free</span></td><td>The LLM and agentic Top 10 lists, a red teaming guide and other guidance</td><td><a class="link-button" href="https://genai.owasp.org/">Open</a></td></tr>
+<tr><td>MITRE ATLAS</td><td><span class="tag">Reference</span> <span class="tag tag-neutral">Free</span></td><td>New techniques and case studies of attacks on AI systems</td><td><a class="link-button" href="https://atlas.mitre.org/">Open</a></td></tr>
+<tr><td>Embrace The Red</td><td><span class="tag">Research</span> <span class="tag tag-neutral">Free</span></td><td>Disclosed bugs in real AI products, with the fix each vendor chose</td><td><a class="link-button" href="https://embracethered.com/blog/">Open</a></td></tr>
+<tr><td>Simon Willison's blog</td><td><span class="tag">Research</span> <span class="tag tag-neutral">Free</span></td><td>Running commentary on prompt injection and agent security</td><td><a class="link-button" href="https://simonwillison.net/tags/prompt-injection/">Open</a></td></tr>
+<tr><td>Site pages</td><td><span class="tag tag-neutral">Local</span></td><td>More labs, references and terms on this site</td><td><a class="link-button" href="../Cyber_Websites.html">Cyber Websites</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

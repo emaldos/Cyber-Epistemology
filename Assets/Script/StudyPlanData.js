@@ -19,7 +19,12 @@
     kaliTools: { label: "Kali Tools", path: "Data/Kali_Tools.html" },
     cloudSecurity: { label: "Cloud Security Guide", path: "Data/Guides/Cloud_Security.html" },
     ports: { label: "Ports and Protocols", path: "Data/Guides/Ports_And_Protocols.html" },
-    wireshark: { label: "Wireshark Filters", path: "Data/Guides/Wireshark_Filters.html" }
+    wireshark: { label: "Wireshark Filters", path: "Data/Guides/Wireshark_Filters.html" },
+    aiSecurityOverview: { label: "AI Security Overview", path: "Data/AI_Security/Overview.html" },
+    promptInjection: { label: "Prompt Injection", path: "Data/AI_Security/Prompt_Injection.html" },
+    agentAttacks: { label: "Agent and Tool Attacks", path: "Data/AI_Security/Agent_And_Tool_Attacks.html" },
+    aiRedTeaming: { label: "AI Red Teaming", path: "Data/AI_Security/AI_Red_Teaming.html" },
+    aiLabs: { label: "AI Labs", path: "Data/AI_Security/AI_Labs.html" }
   };
   const study = {
     professorMesser: { label: "Professor Messer free video courses", url: "https://www.professormesser.com/" },
@@ -90,7 +95,24 @@
     forensicAnalyst: { label: "GIAC Certified Forensic Analyst (GCFA) objectives", url: "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/" },
     isoLeadImplementer: { label: "ISO/IEC 27001 Lead Implementer (PECB)", url: "https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-implementer" },
     githubAdvancedSecurity: { label: "GitHub Advanced Security (GH-500) study guide", url: "https://learn.microsoft.com/en-us/credentials/certifications/github-advanced-security/" },
-    burpCertification: { label: "Burp Suite Certified Practitioner (BSCP) guide", url: "https://portswigger.net/web-security/certification" }
+    burpCertification: { label: "Burp Suite Certified Practitioner (BSCP) guide", url: "https://portswigger.net/web-security/certification" },
+    owaspLlmTopTen: { label: "OWASP Top 10 for LLM Applications 2025", url: "https://genai.owasp.org/llm-top-10/" },
+    owaspAgenticTopTen: { label: "OWASP Top 10 for Agentic Applications 2026", url: "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" },
+    owaspAiExchange: { label: "OWASP AI Exchange", url: "https://owaspai.org/" },
+    owaspRedTeamingGuide: { label: "OWASP GenAI Red Teaming Guide", url: "https://genai.owasp.org/resource/genai-red-teaming-guide/" },
+    promptInjectionCheatSheet: { label: "OWASP LLM Prompt Injection Prevention Cheat Sheet", url: "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html" },
+    mitreAtlas: { label: "MITRE ATLAS", url: "https://atlas.mitre.org/" },
+    nistAdversarialMachineLearning: { label: "NIST AI 100-2 E2025 Adversarial Machine Learning taxonomy", url: "https://csrc.nist.gov/pubs/ai/100/2/e2025/final" },
+    webLlmAttacks: { label: "PortSwigger Web LLM attacks topic", url: "https://portswigger.net/web-security/llm-attacks" },
+    simonWillisonPromptInjection: { label: "Simon Willison on prompt injection", url: "https://simonwillison.net/tags/prompt-injection/" },
+    embraceTheRed: { label: "Embrace The Red blog", url: "https://embracethered.com/blog/" },
+    modelContextProtocolSecurity: { label: "Model Context Protocol security best practices", url: "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices" },
+    garakDocs: { label: "garak documentation", url: "https://docs.garak.ai/garak" },
+    pyritDocs: { label: "PyRIT documentation", url: "https://microsoft.github.io/PyRIT/" },
+    promptfooRedTeam: { label: "promptfoo red team documentation", url: "https://www.promptfoo.dev/docs/red-team/" },
+    microsoftAiRedTeam: { label: "Microsoft AI Red Team guidance", url: "https://learn.microsoft.com/en-us/security/ai-red-team/" },
+    offsecAi300: { label: "OffSec AI-300 and OSAI overview", url: "https://www.offsec.com/courses/ai-300/" },
+    offensiveAiExpert: { label: "HTB Certified Offensive AI Expert (COAE) overview", url: "https://academy.hackthebox.com/preview/certifications" }
   };
   const practice = {
     bandit: { label: "OverTheWire Bandit", url: "https://overthewire.org/wargames/bandit/", kind: "CTF" },
@@ -132,7 +154,18 @@
     cloudGoat: { label: "CloudGoat", url: "https://github.com/RhinoSecurityLabs/cloudgoat", kind: "Lab" },
     kubernetesGoat: { label: "Kubernetes Goat", url: "https://madhuakula.com/kubernetes-goat/", kind: "Lab" },
     tabletopExercises: { label: "CISA tabletop exercise packages", url: "https://www.cisa.gov/resources-tools/services/cisa-tabletop-exercise-packages", kind: "Lab" },
-    cset: { label: "CISA CSET self assessment tool", url: "https://github.com/cisagov/cset", kind: "Lab" }
+    cset: { label: "CISA CSET self assessment tool", url: "https://github.com/cisagov/cset", kind: "Lab" },
+    gandalf: { label: "Lakera Gandalf", url: "https://gandalf.lakera.ai/", kind: "CTF" },
+    promptAirlines: { label: "Wiz Prompt Airlines", url: "https://promptairlines.com/", kind: "CTF" },
+    hackAPrompt: { label: "HackAPrompt", url: "https://www.hackaprompt.com/", kind: "CTF" },
+    crucible: { label: "Dreadnode Crucible", url: "https://platform.dreadnode.io/crucible", kind: "CTF" },
+    finBot: { label: "OWASP FinBot CTF", url: "https://owasp-finbot-ctf.org/", kind: "CTF" },
+    webLlmLabs: { label: "PortSwigger Web LLM attacks labs", url: "https://portswigger.net/web-security/llm-attacks", kind: "Lab" },
+    tryHackMeAiSecurity: { label: "TryHackMe AI Security path", url: "https://tryhackme.com/aisecurity", kind: "Lab" },
+    htbAiRedTeamer: { label: "Hack The Box Academy AI Red Teamer path", url: "https://academy.hackthebox.com/path/preview/ai-red-teamer", kind: "Lab" },
+    damnVulnerableLlmAgent: { label: "Damn Vulnerable LLM Agent", url: "https://github.com/ReversecLabs/damn-vulnerable-llm-agent", kind: "Lab" },
+    aiRedTeamingPlayground: { label: "Microsoft AI Red Teaming Playground Labs", url: "https://github.com/microsoft/AI-Red-Teaming-Playground-Labs", kind: "Lab" },
+    orcaAiGoat: { label: "AIGoat by Orca Security", url: "https://github.com/orcasecurity-research/AIGoat", kind: "Lab" }
   };
   const foundationModules = {
     computers: { title: "How computers and operating systems work", level: "beginner", baseHours: 12, activities: ["Study: hardware, processes, memory, file systems, users and permissions", "Practice lab: install Ubuntu Server and Windows 11 in free virtual machines", "Review: write one page of notes and look up every new word in the glossary"], sitePages: [site.startHere, site.glossary, site.operatingSystems], studyFrom: [study.professorMesser, study.cyberAces], practiceOn: [practice.tryHackMePreSecurity] },
@@ -144,7 +177,7 @@
     python: { title: "Python for security tasks", level: "beginner", baseHours: 18, activities: ["Study: variables, loops, functions, files, requests and JSON", "Practice lab: write a script that parses a log file and counts failed logins", "Review: solve the first pwn.college or picoCTF programming challenges"], sitePages: [site.utilities, site.bash], studyFrom: [study.cyberSecurityBase, study.mitSecurity], practiceOn: [practice.picoCtf, practice.pwnCollege] }
   };
   window.studyPlanData = {
-    updated: "2026-11",
+    updated: "2026-12",
     storageKey: "cyberEpistemology.studyPlan",
     hoursPerWeekOptions: [5, 10, 15, 20],
     defaultHoursPerWeek: 10,
@@ -261,6 +294,23 @@
         { title: "Threat modeling and secure design", level: "intermediate", baseHours: 10, activities: ["Study: STRIDE, data flow diagrams, abuse cases and the Threat Modeling Manifesto", "Practice lab: threat model a login and password reset feature"], sitePages: [site.glossary, site.cloudSecurity], studyFrom: [study.threatModelingManifesto, study.owaspSamm], practiceOn: [practice.juiceShop] },
         { title: "CI/CD and supply chain security", level: "intermediate", baseHours: 12, activities: ["Study: pipeline permissions, signed builds, SBOMs, dependency confusion and the NIST SSDF", "Practice lab: add SAST and dependency scanning to a sample pipeline"], sitePages: [site.cloudSecurity, site.bash], studyFrom: [study.nistSsdf, study.owaspSamm], practiceOn: [practice.wrongSecrets, practice.kubernetesGoat] },
         { title: "Burp Suite Certified Practitioner preparation", level: "intermediate", baseHours: 22, activities: ["Study: the BSCP exam format and the vulnerability classes it covers", "Practice lab: solve the mystery labs and the practice exam in the Web Security Academy", "Review: build a methodology checklist for a four hour exam"], sitePages: [site.kaliTools, site.roadmap], studyFrom: [study.burpCertification, study.burpDocs], practiceOn: [practice.webSecurityLabs, practice.rootMe], milestone: { certification: "Burp Suite Certified Practitioner (BSCP)", text: "Book Burp Suite Certified Practitioner (BSCP) exam" } }
+      ] },
+      { id: "ai-security", name: "AI Security", summary: "Prompt injection, agent and tool attacks, AI red teaming and defenses for LLM applications, ending with OffSec OSAI and HTB COAE.", roadmapTrack: "AI security", modules: [
+        foundationModules.securityConcepts,
+        foundationModules.webBasics,
+        foundationModules.python,
+        { title: "How LLM applications are built", level: "intermediate", baseHours: 10, activities: ["Study: tokens, context windows, system prompts, retrieval, tools, agents and MCP servers", "Practice lab: call a local or hosted model from Python and print the full request and response", "Review: draw one LLM application with its trust boundaries"], sitePages: [site.aiSecurityOverview, site.glossary], studyFrom: [study.owaspAiExchange, study.webLlmAttacks], practiceOn: [practice.tryHackMeAiSecurity, practice.gandalf] },
+        { title: "AI threat landscape: OWASP LLM Top 10 and MITRE ATLAS", level: "intermediate", baseHours: 10, activities: ["Study: the ten OWASP LLM risks and the ATLAS tactics and techniques that match them", "Practice lab: map two ATLAS case studies to OWASP LLM ids", "Review: explain each of the ten risks in one sentence"], sitePages: [site.aiSecurityOverview, site.aiLabs], studyFrom: [study.owaspLlmTopTen, study.mitreAtlas], practiceOn: [practice.tryHackMeAiSecurity, practice.promptAirlines] },
+        { title: "Direct prompt injection and jailbreak families", level: "intermediate", baseHours: 14, activities: ["Study: why instructions and data share one channel, and the main jailbreak families", "Practice lab: finish the main Gandalf levels and note the technique family used on each", "Practice lab: complete Prompt Airlines"], sitePages: [site.promptInjection, site.aiLabs], studyFrom: [study.owaspLlmTopTen, study.simonWillisonPromptInjection], practiceOn: [practice.gandalf, practice.promptAirlines, practice.hackAPrompt] },
+        { title: "Indirect prompt injection and system prompt leakage", level: "intermediate", baseHours: 14, activities: ["Study: injection through web pages, documents, email, images and tool results, and what leaks from system prompts", "Practice lab: solve the indirect prompt injection lab in the Web Security Academy", "Practice lab: run the canary tests against a lab app you host"], sitePages: [site.promptInjection, site.aiRedTeaming], studyFrom: [study.embraceTheRed, study.simonWillisonPromptInjection], practiceOn: [practice.webLlmLabs, practice.aiRedTeamingPlayground] },
+        { title: "Output handling and web LLM attacks", level: "intermediate", baseHours: 14, activities: ["Study: model output reaching HTML, SQL, shells and URL fetchers, and exfiltration through rendered markdown", "Practice lab: solve the remaining Web LLM attacks labs", "Review: list every output sink in one application and the encoding it needs"], sitePages: [site.agentAttacks, site.promptInjection], studyFrom: [study.webLlmAttacks, study.owaspCheatSheets], practiceOn: [practice.webLlmLabs, practice.juiceShop] },
+        { title: "Agents, tools and MCP security", level: "intermediate", baseHours: 16, activities: ["Study: excessive agency, confused deputy, tool and MCP server poisoning and approval design", "Practice lab: run Damn Vulnerable LLM Agent and change which tool calls it makes", "Practice lab: play Gandalf Agent Breaker or OWASP FinBot"], sitePages: [site.agentAttacks, site.aiLabs], studyFrom: [study.owaspAgenticTopTen, study.modelContextProtocolSecurity], practiceOn: [practice.damnVulnerableLlmAgent, practice.finBot, practice.gandalf] },
+        { title: "Retrieval, vector stores and memory", level: "intermediate", baseHours: 12, activities: ["Study: RAG poisoning, missing access checks on retrieval, cross tenant leaks and memory poisoning", "Practice lab: build a small RAG app, plant a canary document and test retrieval as two users", "Review: write the access control rules a vector store needs"], sitePages: [site.agentAttacks, site.aiSecurityOverview], studyFrom: [study.owaspLlmTopTen, study.owaspAiExchange], practiceOn: [practice.aiRedTeamingPlayground, practice.tryHackMeAiSecurity] },
+        { title: "AI red teaming method and tools", level: "intermediate", baseHours: 16, activities: ["Study: scope and authorization, recon, threat model, test plan, scoring and attack success rate", "Practice lab: scan your own lab app with garak and promptfoo and check the results by hand", "Practice lab: run one PyRIT scenario against a local model"], sitePages: [site.aiRedTeaming, site.aiLabs], studyFrom: [study.owaspRedTeamingGuide, study.garakDocs, study.pyritDocs, study.promptfooRedTeam], practiceOn: [practice.aiRedTeamingPlayground, practice.damnVulnerableLlmAgent] },
+        { title: "Reporting and OSAI exam preparation", level: "intermediate", baseHours: 24, activities: ["Study: the AI-300 syllabus and the exam format", "Practice lab: test one vulnerable app end to end and write a full report with the findings template", "Review: turn your notes into a reusable AI test checklist"], sitePages: [site.aiRedTeaming, site.roadmap], studyFrom: [study.offsecAi300, study.microsoftAiRedTeam], practiceOn: [practice.crucible, practice.hackAPrompt], milestone: { certification: "OffSec AI Red Teamer (OSAI)", text: "Book OffSec AI Red Teamer (OSAI) exam" } },
+        { title: "Model, data and supply chain attacks", level: "intermediate", baseHours: 16, activities: ["Study: evasion, model extraction, training data poisoning, unsafe model files and the NIST adversarial machine learning taxonomy", "Practice lab: solve five Crucible challenges outside the prompt injection category", "Practice lab: deploy AIGoat in a test cloud account, work through it and tear it down"], sitePages: [site.aiSecurityOverview, site.cloudSecurity], studyFrom: [study.nistAdversarialMachineLearning, study.mitreAtlas], practiceOn: [practice.crucible, practice.orcaAiGoat, practice.htbAiRedTeamer] },
+        { title: "Defending and monitoring LLM applications", level: "intermediate", baseHours: 12, activities: ["Study: privilege separation, least privilege tools, allowlisted rendering, human approval, limits and logging", "Practice lab: fix two findings in your lab app and rerun the tests to compare success rates", "Review: write a hardening checklist for one agent"], sitePages: [site.promptInjection, site.agentAttacks], studyFrom: [study.promptInjectionCheatSheet, study.owaspAiExchange], practiceOn: [practice.damnVulnerableLlmAgent, practice.webLlmLabs] },
+        { title: "HTB Certified Offensive AI Expert preparation", level: "intermediate", baseHours: 24, activities: ["Study: the Hack The Box Academy AI Red Teamer path modules you have not covered", "Practice lab: complete the path skills assessments without hints", "Review: rehearse a multi day engagement with daily notes and a final report"], sitePages: [site.aiRedTeaming, site.roadmap], studyFrom: [study.offensiveAiExpert, study.mitreAtlas], practiceOn: [practice.htbAiRedTeamer, practice.crucible], milestone: { certification: "HTB Certified Offensive AI Expert (COAE)", text: "Book HTB Certified Offensive AI Expert (COAE) exam" } }
       ] }
     ]
   };

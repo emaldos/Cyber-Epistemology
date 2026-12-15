@@ -11,6 +11,7 @@ from urllib.parse import urldefrag, urlparse
 siteRoot = Path(__file__).resolve().parent.parent
 userAgent = "Mozilla/5.0 (compatible; LinkChecker/1.0)"
 blockedStatuses = {401, 403, 405, 406, 429, 999}
+singlePageAppHosts = {"atlas.mitre.org"}
 hostLocks = {}
 hostLocksGuard = threading.Lock()
 class LinkCollector(HTMLParser):
@@ -70,6 +71,11 @@ def checkLink(address, timeout, retries, perHost):
         return address, "ok", str(status)
     if status in blockedStatuses:
         return address, "blocked", f"HTTP {status}"
+    host = urlparse(address).hostname or ""
+    if status == 404 and host in singlePageAppHosts:
+        rootStatus, rootReason = requestStatus(f"https://{host}/", "GET", timeout)
+        if 200 <= rootStatus < 400:
+            return address, "blocked", "single page app answers 404 to scripts"
     return address, "broken", f"HTTP {status}" if status else reason
 def printGroup(title, results, links):
     if not results:

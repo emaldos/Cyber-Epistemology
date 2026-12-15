@@ -73,7 +73,7 @@ class AttackTagCollector(HTMLParser):
             self.cellIndex += 1
             if tag == "td" and self.cellIndex == 0:
                 self.startCapture("rowLabel")
-        elif tag == "a" and "attack-tag" in classes:
+        elif tag == "a" and "attack-tag" in classes and "atlas.mitre.org" not in (attributeMap.get("href") or ""):
             self.pendingTag = {"title": attributeMap.get("title") or "", "href": attributeMap.get("href") or "", "text": []}
     def handle_data(self, data):
         if self.capture is not None:

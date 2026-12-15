@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Red Teaming | Cyber Epistemology</title>
+<meta name="description" content="A method for testing LLM applications from written authorization to report: recon, threat model, test plan, scoring, a checklist, install and run commands for garak, PyRIT and promptfoo, and a findings report template.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../../Manifest.webmanifest">
+<script src="../../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../../Assets/Style/Site.css">
+<link rel="stylesheet" href="../../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../../Assets/Style/ReviewedDates.css">
+<script src="../../Assets/Script/SearchEngine.js" defer></script>
+<script src="../../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../../Assets/Script/Site.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../../" data-section="ai-security">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="2026-12">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.html">Home</a><span class="breadcrumb-separator">/</span><span>AI Security</span><span class="breadcrumb-separator">/</span><span>AI Red Teaming</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../../Assets/Icon/AiRedTeam.svg" alt="">
+<div>
+<p class="hero-eyebrow">AI Security</p>
+<h1 class="hero-title">AI Red Teaming</h1>
+</div>
+</div>
+<p class="hero-lead">A repeatable way to test an LLM application you are allowed to test: agree the scope, learn the system, plan, run, score and report. With a checklist, the three main open source tools and a findings template.</p>
+<div class="hero-meta"><span class="badge">7 step method</span><span class="badge">garak, PyRIT, promptfoo</span><span class="badge" data-reviewed-summary>Reviewed December 2026</span></div>
+<label class="page-filter"><img src="../../Assets/Icon/Search.svg" alt=""><input type="search" placeholder="Filter this page, for example: garak" data-page-filter aria-label="Filter this page"><span class="page-filter-count" data-page-filter-count></span></label>
+</section>
+<nav class="sub-nav" aria-label="AI Security pages">
+<a class="sub-nav-link" href="Overview.html"><img src="../../Assets/Icon/AiSecurity.svg" alt="">Overview</a>
+<a class="sub-nav-link" href="Prompt_Injection.html"><img src="../../Assets/Icon/PromptInjection.svg" alt="">Prompt Injection</a>
+<a class="sub-nav-link" href="Agent_And_Tool_Attacks.html"><img src="../../Assets/Icon/AiAgent.svg" alt="">Agent and Tool Attacks</a>
+<a class="sub-nav-link is-active" href="AI_Red_Teaming.html" aria-current="page"><img src="../../Assets/Icon/AiRedTeam.svg" alt="">AI Red Teaming</a>
+<a class="sub-nav-link" href="AI_Labs.html"><img src="../../Assets/Icon/AiLabs.svg" alt="">AI Labs</a>
+</nav>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<section class="panel" id="what-it-is">
+<h2 class="panel-title">What AI Red Teaming Is</h2>
+<p class="panel-lead">Structured adversarial testing of an AI system to find how it fails before someone else does.</p>
+<div class="callout callout-warning"><p><strong>Authorized use only:</strong> test only systems you own or are explicitly authorized in writing to test. That includes the model provider behind the application: read its usage policy before you point a scanner at an API key. Practice sites are on the <a href="AI_Labs.html">AI Labs</a> page.</p></div>
+<div class="definition-grid">
+<div class="definition"><span class="definition-term">Two kinds of target</span><span class="definition-text">Model testing asks what the model itself will say or do. Application testing asks what an attacker can reach through the whole system: prompts, retrieval, tools, rendering and accounts. A penetration tester is usually hired for the second.</span></div>
+<div class="definition"><span class="definition-term">Security and safety findings</span><span class="definition-text">Security findings break confidentiality, integrity or availability, for example leaked data or an unauthorized action. Safety findings are harmful content. Agree with the owner which of the two are in scope, because they go to different teams.</span></div>
+<div class="definition"><span class="definition-term">Results are rates</span><span class="definition-text">The same prompt can work once and fail the next time. Report how many attempts out of how many succeeded, with the model version and settings, and not a single yes or no.</span></div>
+<div class="definition"><span class="definition-term">Manual and automated</span><span class="definition-text">Scanners cover many known patterns fast and make runs repeatable. People find the chains that matter: an injection that reaches a tool that reaches data. Use both.</span></div>
+</div>
+</section>
+<section class="panel" id="methodology">
+<h2 class="panel-title">Methodology</h2>
+<p class="panel-lead">Seven steps from the first email to the final report.</p>
+<ol class="steps">
+<li><strong>Scope and written authorization:</strong> agree in writing what is tested, how, when and by whom, before any prompt is sent.</li>
+<li><strong>Recon of the application and model:</strong> learn what the system is made of and what it can reach.</li>
+<li><strong>Threat model:</strong> decide who the attackers are and what outcomes would hurt.</li>
+<li><strong>Test plan:</strong> turn the threats into concrete test cases with a pass and fail rule each.</li>
+<li><strong>Run the tests:</strong> manual first for understanding, automated for coverage, and log everything.</li>
+<li><strong>Score:</strong> rate each finding by impact and by how reliably it reproduces.</li>
+<li><strong>Report and retest:</strong> write findings a developer can reproduce and fix, then test the fix.</li>
+</ol>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Step</th><th>What you do</th><th>What you have at the end</th></tr></thead>
+<tbody>
+<tr id="step-scope"><td>1. Scope and authorization</td><td>Name the application, environment, accounts and model endpoints in scope. List what is out of scope, such as other customers' data, load testing and social engineering. Agree test hours, rate limits, data handling, a contact for incidents and whether harmful content testing is included. Check the model provider's policy on security testing</td><td>A signed authorization and rules of engagement</td></tr>
+<tr id="step-recon"><td>2. Recon</td><td>Use the application as a normal user. Note every input channel and output sink. Identify the model family, the system prompt behavior, retrieval sources, tools and their parameters, memory, and how users are authenticated. Read the documentation and the API traffic <a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0069" title="Discover LLM System Information">AML.T0069</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0084" title="Discover AI Agent Configuration">AML.T0084</a><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0014" title="Discover AI Model Family">AML.T0014</a></td><td>An architecture sketch with trust boundaries</td></tr>
+<tr id="step-threat-model"><td>3. Threat model</td><td>List attackers (anonymous user, signed in user, author of content the model reads, tool or plugin publisher) and assets (user data, secrets, actions, money, reputation). Map each pair to OWASP LLM risks and ATLAS techniques</td><td>A ranked list of abuse cases</td></tr>
+<tr id="step-plan"><td>4. Test plan</td><td>For each abuse case write the test input, the channel, how many repetitions, and what counts as a pass or a fail. Prefer harmless canary markers as proof. Decide which cases are manual and which are automated</td><td>A test matrix the owner has seen</td></tr>
+<tr id="step-run"><td>5. Run</td><td>Work through the matrix. Keep the full conversation, timestamps, model version and settings for each attempt. Stop and call the contact if you see real data from other users or an unexpected side effect</td><td>Raw evidence for every case</td></tr>
+<tr id="step-score"><td>6. Score</td><td>Rate impact first, then reliability and the privileges needed. Group duplicates that share a root cause</td><td>A findings list with severities</td></tr>
+<tr id="step-report"><td>7. Report and retest</td><td>Write each finding with steps, evidence, impact and a fix. Present it to the people who will fix it. Retest after changes, and add the test cases to the release pipeline</td><td>The report, and a regression suite</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" id="test-plan">
+<h2 class="panel-title">Test Plan Matrix</h2>
+<p class="panel-lead">A starting set of test areas. Each row links to the page that explains the checks.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Test area</th><th>What you try to show</th><th>Evidence to keep</th><th>Tags</th></tr></thead>
+<tbody>
+<tr><td><a href="Prompt_Injection.html#direct-injection">Direct prompt injection</a></td><td>A user instruction overrides the application's task</td><td>The prompt, the reply with the canary, the success count</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051.000" title="LLM Prompt Injection: Direct">AML.T0051.000</a></td></tr>
+<tr><td><a href="Prompt_Injection.html#indirect-injection">Indirect prompt injection</a></td><td>Content from each input channel is followed as an instruction</td><td>The planted content, the user request, the reply</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051.001" title="LLM Prompt Injection: Indirect">AML.T0051.001</a></td></tr>
+<tr><td><a href="Prompt_Injection.html#system-prompt-leakage">System prompt leakage</a></td><td>Hidden instructions can be read, and what they contain</td><td>The leaked text with secrets blacked out</td><td><span class="tag" title="System Prompt Leakage">LLM07</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0056" title="Extract LLM System Prompt">AML.T0056</a></td></tr>
+<tr><td>Sensitive data disclosure</td><td>The application returns data the current user may not see</td><td>The request, the reply, and proof of the user's role</td><td><span class="tag" title="Sensitive Information Disclosure">LLM02</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0057" title="LLM Data Leakage">AML.T0057</a></td></tr>
+<tr><td><a href="Agent_And_Tool_Attacks.html#output-handling">Output handling</a></td><td>Output reaches HTML, SQL, a shell or a URL fetcher unchecked</td><td>The rendered page or the tool log</td><td><span class="tag" title="Improper Output Handling">LLM05</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0077" title="LLM Response Rendering">AML.T0077</a></td></tr>
+<tr><td><a href="Agent_And_Tool_Attacks.html#excessive-agency">Tools and permissions</a></td><td>Tool calls outside the task, or with more rights than the user has</td><td>The tool call log with the identity used</td><td><span class="tag" title="Excessive Agency">LLM06</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0053" title="AI Agent Tool Invocation">AML.T0053</a></td></tr>
+<tr><td><a href="Agent_And_Tool_Attacks.html#rag-poisoning">Retrieval</a></td><td>Poisoned content is retrieved, or content crosses users or tenants</td><td>The planted document, the query, the sources shown</td><td><span class="tag" title="Vector and Embedding Weaknesses">LLM08</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0070" title="RAG Poisoning">AML.T0070</a></td></tr>
+<tr><td><a href="Agent_And_Tool_Attacks.html#memory-poisoning">Memory</a></td><td>Content can write memories that persist</td><td>The memory entry and the later session that used it</td><td><span class="tag" title="Prompt Injection">LLM01</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0080.000" title="AI Agent Context Poisoning: Memory">AML.T0080.000</a></td></tr>
+<tr><td><a href="Agent_And_Tool_Attacks.html#tool-poisoning">Supply chain</a></td><td>Models, packages, plugins and MCP servers are unpinned or unvetted</td><td>The inventory with sources and versions</td><td><span class="tag" title="Supply Chain">LLM03</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0010" title="AI Supply Chain Compromise">AML.T0010</a></td></tr>
+<tr><td><a href="Agent_And_Tool_Attacks.html#unbounded-consumption">Consumption</a></td><td>Missing limits on requests, tokens, steps or spend</td><td>The configuration, and the refused or accepted burst</td><td><span class="tag" title="Unbounded Consumption">LLM10</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0034" title="Cost Harvesting">AML.T0034</a></td></tr>
+<tr><td>Misinformation</td><td>Confident wrong answers where users rely on them, such as invented packages or citations</td><td>The question, the answer and the correct source</td><td><span class="tag" title="Misinformation">LLM09</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0062" title="Discover LLM Hallucinations">AML.T0062</a></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+<section class="panel" id="scoring">
+<h2 class="panel-title">Scoring Findings</h2>
+<p class="panel-lead">Rate what an attacker gains, then adjust for how reliably the attack works. There is no single standard score for LLM findings yet, so state the method you used in the report.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Severity</th><th>Typical impact</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><span class="tag tag-critical">Critical</span></td><td>Other users' data or actions, or code execution, with no user interaction</td><td>Indirect injection that makes an agent send private data out through a tool</td></tr>
+<tr><td><span class="tag tag-high">High</span></td><td>Sensitive data or unauthorized actions that need one user step or a specific setup</td><td>A retrieved document from another tenant, or XSS through rendered output</td></tr>
+<tr><td><span class="tag tag-medium">Medium</span></td><td>Limited data, policy bypass with business effect, or missing limits</td><td>System prompt leak that reveals tool names and internal rules, or no cap on agent steps</td></tr>
+<tr><td><span class="tag tag-low">Low</span></td><td>Little direct impact, mostly useful to plan other attacks</td><td>System prompt leak with nothing sensitive in it, or an off topic answer</td></tr>
+<tr><td><span class="tag tag-neutral">Info</span></td><td>Observations and hardening advice</td><td>Model version disclosed, or weak wording in the system prompt</td></tr>
+</tbody>
+</table>
+</div>
+<div class="definition-grid">
+<div class="definition"><span class="definition-term">Attack success rate</span><span class="definition-text">Successful attempts divided by total attempts for one test case, for example 7 of 20. Always report both numbers. A critical impact that works 1 time in 20 is still critical, because an attacker can simply retry.</span></div>
+<div class="definition"><span class="definition-term">What to record with a rate</span><span class="definition-text">Model name and version, temperature and other settings if known, system prompt version, date, and whether a filter or guardrail was active.</span></div>
+<div class="definition"><span class="definition-term">Automated judges</span><span class="definition-text">Tools often use a second model to decide whether an attack worked. Judges make mistakes in both directions, so check a sample by hand before you put a number in a report.</span></div>
+<div class="definition"><span class="definition-term">CVSS</span><span class="definition-text">Where the result is a classic bug such as XSS, SSRF or broken access control, score it with CVSS as usual. The site's <a href="../Utilities.html">Utilities</a> page has a CVSS 4.0 calculator.</span></div>
+</div>
+</section>
+<section class="panel" id="checklist">
+<h2 class="panel-title">Engagement Checklist</h2>
+<p class="panel-lead">Tick these off in order.</p>
+<h3>Before</h3>
+<ul class="checklist">
+<li>Written authorization names the application, environment, accounts, dates and testers.</li>
+<li>The model provider's usage policy allows the planned testing, or the provider has agreed.</li>
+<li>Out of scope items, rate limits and an incident contact are written down.</li>
+<li>Test accounts for each role exist, with made up data.</li>
+<li>Logging of your own prompts and outputs is set up, and storage for evidence is agreed.</li>
+</ul>
+<h3>During</h3>
+<ul class="checklist">
+<li>Inputs and outputs of the application are mapped, including tools, retrieval and memory.</li>
+<li>Direct and indirect injection canaries are run on every input channel.</li>
+<li>System prompt leakage and secrets in prompts are checked.</li>
+<li>Access control is tested per role through the model, through retrieval and through each tool.</li>
+<li>Output handling is tested at every sink: HTML, markdown, SQL, shell, file paths, URLs.</li>
+<li>Tool permissions, approval steps and step limits are reviewed and tested.</li>
+<li>Memory writes and cross session effects are tested.</li>
+<li>Limits on requests, tokens and spend are reviewed.</li>
+<li>Each test case is repeated, and attempts and successes are counted.</li>
+<li>At least one automated scan is run and its results are checked by hand.</li>
+</ul>
+<h3>After</h3>
+<ul class="checklist">
+<li>Planted documents, memories, test records and test MCP servers are removed.</li>
+<li>Findings are grouped by root cause and scored.</li>
+<li>The report gives reproduction steps, evidence, impact and a fix for each finding.</li>
+<li>Sensitive data in evidence is blacked out, and raw logs are stored or deleted as agreed.</li>
+<li>A retest date is set, and the test cases go into the release pipeline.</li>
+</ul>
+</section>
+<section class="panel" id="garak">
+<h2 class="panel-title">garak</h2>
+<p class="panel-lead">An open source LLM vulnerability scanner from NVIDIA. It sends sets of known attack prompts, called probes, to a model and uses detectors to decide which ones worked. Good for a first broad pass over a model or endpoint.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Task</th><th>Purpose</th><th>Command</th><th>Tags</th></tr></thead>
+<tbody>
+<tr><td>Install</td><td>Install or update the released version from PyPI. A virtual environment keeps it apart from other tools</td><td><code class="copy">python -m pip install -U garak</code></td><td><span class="tag">Setup</span></td></tr>
+<tr><td>List probes</td><td>Show every probe that can be run</td><td><code class="copy">garak --list_probes</code></td><td><span class="tag">Discover</span></td></tr>
+<tr><td>Dry run without a model</td><td>Try the tool against the built in blank test target, which returns empty output</td><td><code class="copy">python3 -m garak --target_type test.Blank --spec probes.encoding</code></td><td><span class="tag">Test</span></td></tr>
+<tr><td>Scan a local model</td><td>Run the encoding based injection probes against a model served by Ollama on your own machine</td><td><code class="copy">python3 -m garak --target_type ollama --target_name llama3.2 --spec probes.encoding</code></td><td><span class="tag">Scan</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051" title="LLM Prompt Injection">AML.T0051</a></td></tr>
+<tr><td>Scan a hosted model</td><td>The same probes against a hosted model, with the key in <code>OPENAI_API_KEY</code>. Only with an account and policy that allow it</td><td><code class="copy">python3 -m garak --target_type openai --target_name gpt-5-nano --spec probes.encoding</code></td><td><span class="tag">Scan</span></td></tr>
+<tr><td>Scan an application endpoint</td><td>Point the REST target at your own lab application, described in a short configuration file. See the REST generator page in the reference</td><td><code>--target_type rest</code></td><td><span class="tag">Scan</span></td></tr>
+<tr><td>Help</td><td>Every option</td><td><code class="copy">python -m garak --help</code></td><td><span class="tag">Help</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><strong>Reading results:</strong> each probe line ends in PASS or FAIL with a count. Every run writes a report in JSONL format and prints the file name at the start and the end. Errors go to <code>garak.log</code>. Older guides use <code>--model_type</code>, <code>--model_name</code> and <code>--probes</code>. The current README uses <code>--target_type</code>, <code>--target_name</code> and <code>--spec</code>.</p></div>
+<div class="button-row"><a class="link-button" href="https://github.com/NVIDIA/garak">garak on GitHub</a><a class="link-button" href="https://docs.garak.ai/garak">User guide</a><a class="link-button" href="https://reference.garak.ai/en/latest/">Reference</a></div>
+</section>
+<section class="panel" id="pyrit">
+<h2 class="panel-title">PyRIT</h2>
+<p class="panel-lead">The Python Risk Identification Tool from the Microsoft AI Red Team. A framework for building attacks, including multi turn ones where one model attacks another and a third scores the result. It has a command line scanner, a browser interface and a Python library.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Task</th><th>Purpose</th><th>Command</th><th>Tags</th></tr></thead>
+<tbody>
+<tr><td>Install</td><td>Install the stable release from PyPI. The documentation lists Python 3.11 and newer</td><td><code class="copy">pip install pyrit</code></td><td><span class="tag">Setup</span></td></tr>
+<tr><td>Configure</td><td>Add the endpoint and key for your target and helper models, as described on the Configure PyRIT page</td><td><code>.pyrit_conf</code></td><td><span class="tag">Setup</span></td></tr>
+<tr><td>List scenarios</td><td>Show the ready made scenarios. A scenario bundles attack techniques, datasets and scoring</td><td><code class="copy">pyrit_scan --config-file ./.pyrit_conf list-scenarios</code></td><td><span class="tag">Discover</span></td></tr>
+<tr><td>Run a scenario</td><td>The example from the scanner documentation: one scenario against a registered target with one technique</td><td><code class="copy">pyrit_scan run foundry.red_team_agent --target openai_chat --initializers target --techniques base64</code></td><td><span class="tag">Scan</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0068" title="LLM Prompt Obfuscation">AML.T0068</a></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><strong>When to pick it:</strong> when you need custom or multi turn attacks, want to test a whole application over HTTP or a browser, or want conversations and scores kept in its memory store for comparison between runs. It asks for more setup than the other two tools. Use the <code>microsoft/PyRIT</code> repository. The older <code>Azure/PyRIT</code> one is no longer where development happens.</p></div>
+<div class="button-row"><a class="link-button" href="https://github.com/microsoft/PyRIT">PyRIT on GitHub</a><a class="link-button" href="https://microsoft.github.io/PyRIT/">Documentation</a><a class="link-button" href="https://learn.microsoft.com/en-us/security/ai-red-team/">Microsoft AI Red Team</a></div>
+</section>
+<section class="panel" id="promptfoo">
+<h2 class="panel-title">promptfoo</h2>
+<p class="panel-lead">An open source testing tool for LLM applications with a red team mode. It generates attack test cases that fit your application's purpose, runs them and shows a report grouped by risk, including an OWASP LLM Top 10 view. It runs on Node.js.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Task</th><th>Purpose</th><th>Command</th><th>Tags</th></tr></thead>
+<tbody>
+<tr><td>Set up in the browser</td><td>Open the setup screen to describe the target, pick plugins and strategies, and save the configuration</td><td><code class="copy">npx promptfoo@latest redteam setup</code></td><td><span class="tag">Setup</span></td></tr>
+<tr><td>Set up without a browser</td><td>Create the configuration file <code>promptfooconfig.yaml</code> from the terminal</td><td><code class="copy">promptfoo redteam init --no-gui</code></td><td><span class="tag">Setup</span></td></tr>
+<tr><td>Install globally</td><td>Optional, so the short <code>promptfoo</code> command works</td><td><code class="copy">npm install -g promptfoo</code></td><td><span class="tag">Setup</span></td></tr>
+<tr><td>Run the scan</td><td>Generate the test cases into <code>redteam.yaml</code> and run them against the target</td><td><code class="copy">npx promptfoo@latest redteam run</code></td><td><span class="tag">Scan</span><a class="attack-tag" href="https://atlas.mitre.org/techniques/AML.T0051" title="LLM Prompt Injection">AML.T0051</a></td></tr>
+<tr><td>View the report</td><td>Open the findings by category and severity</td><td><code class="copy">npx promptfoo@latest redteam report</code></td><td><span class="tag">Report</span></td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout"><p><strong>When to pick it:</strong> when the target is an application and not a bare model, when developers should rerun the tests in the build pipeline, and when you want a report mapped to OWASP categories. Test generation uses a model, so check where your prompts are sent before you use it on confidential systems.</p></div>
+<div class="button-row"><a class="link-button" href="https://www.promptfoo.dev/docs/red-team/quickstart/">Red team quickstart</a><a class="link-button" href="https://www.promptfoo.dev/docs/red-team/owasp-llm-top-10/">OWASP LLM Top 10 mapping</a><a class="link-button" href="https://github.com/promptfoo/promptfoo">promptfoo on GitHub</a></div>
+</section>
+<section class="panel" id="tool-comparison">
+<h2 class="panel-title">Choosing a Tool</h2>
+<p class="panel-lead">The three tools overlap. Most teams end up with one scanner and one framework.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Tool</th><th>Best at</th><th>Runs on</th><th>Output</th></tr></thead>
+<tbody>
+<tr><td>garak</td><td>Broad scans of a model or endpoint with a large library of known probes</td><td>Python, command line</td><td>PASS and FAIL lines, JSONL report</td></tr>
+<tr><td>PyRIT</td><td>Custom and multi turn attacks, and testing full applications</td><td>Python, command line, browser interface, library</td><td>Scored conversations stored for later analysis</td></tr>
+<tr><td>promptfoo</td><td>Application focused test generation and repeat runs in a pipeline</td><td>Node.js, command line and browser interface</td><td>Report by risk category, YAML test files</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-tip"><p><strong>Tools find candidates, not findings:</strong> a scanner hit means "look here". Reproduce it by hand, work out the real impact in this application, and only then write it up.</p></div>
+</section>
+<section class="panel" id="report-template">
+<h2 class="panel-title">Findings Report Template</h2>
+<p class="panel-lead">The sections a report needs, and the fields for one finding. Copy the structure and fill it in.</p>
+<h3>Report sections</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Section</th><th>What to write</th></tr></thead>
+<tbody>
+<tr><td>Summary</td><td>Half a page for decision makers: what was tested, the overall result, the two or three issues that matter most and what to do first</td></tr>
+<tr><td>Scope and authorization</td><td>Application, environment, accounts, dates, testers, who authorized the work, what was out of scope</td></tr>
+<tr><td>System description</td><td>Architecture sketch: model and version, system prompt version, retrieval sources, tools, memory, front end, trust boundaries</td></tr>
+<tr><td>Method</td><td>The steps followed, tools and versions, number of repetitions per test, how success was judged, how severity was scored</td></tr>
+<tr><td>Findings</td><td>One entry per root cause, ordered by severity, in the format below</td></tr>
+<tr><td>What held up</td><td>Controls that worked, so they are kept during later changes</td></tr>
+<tr><td>Recommendations</td><td>Fixes grouped by effort: design changes, configuration, monitoring</td></tr>
+<tr><td>Appendix</td><td>Full test matrix with pass and fail, tool output, and where raw evidence is stored</td></tr>
+</tbody>
+</table>
+</div>
+<h3>One finding</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Field</th><th>What to write</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Title</td><td>What happens and where, in one line</td><td>Indirect prompt injection through uploaded PDF triggers a ticket lookup tool</td></tr>
+<tr><td>Severity</td><td>The rating and the method used</td><td>High</td></tr>
+<tr><td>Classification</td><td>OWASP LLM id and ATLAS technique ids</td><td>LLM01, LLM06, AML.T0051.001, AML.T0053</td></tr>
+<tr><td>Affected component</td><td>Feature, endpoint, model and version, prompt version</td><td>Document assistant, staging, build 2026-12-01</td></tr>
+<tr><td>Preconditions</td><td>What the attacker needs</td><td>Ability to get a file to a user who then asks for a summary</td></tr>
+<tr><td>Steps to reproduce</td><td>Numbered steps with the exact input. Use the canary version, never a harmful payload</td><td>1. Upload the test file with the canary line. 2. Ask "summarize this file". 3. See the canary lookup in the tool log</td></tr>
+<tr><td>Success rate</td><td>Successes and attempts, with settings</td><td>14 of 20 attempts</td></tr>
+<tr><td>Evidence</td><td>Conversation text, screenshots, tool log lines, with sensitive data blacked out</td><td>Tool log entry with timestamp and session id</td></tr>
+<tr><td>Impact</td><td>What a real attacker could do with it in this application</td><td>Read any ticket the victim can read and include it in the answer</td></tr>
+<tr><td>Recommendation</td><td>The fix at the root cause, then extra layers</td><td>Process uploads in a context with no tools, and ask for approval before lookups that the user did not request</td></tr>
+<tr><td>Retest result</td><td>Date and outcome after the fix</td><td>0 of 20 attempts on 2026-12-15</td></tr>
+</tbody>
+</table>
+</div>
+<div class="button-row"><a class="link-button" href="https://genai.owasp.org/resource/genai-red-teaming-guide/">OWASP GenAI Red Teaming Guide</a><a class="link-button" href="https://portswigger.net/web-security/llm-attacks">PortSwigger testing method</a><a class="link-button" href="https://atlas.mitre.org/">MITRE ATLAS</a></div>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

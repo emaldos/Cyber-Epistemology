@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const siteName = "Cyber Epistemology";
-  const siteVersion = "V3.1";
+  const siteVersion = "V3.2";
   const repositoryUrl = "https://github.com/emaldos/Cyber-Epistemology";
   const homeItem = { label: "Home", description: "Start page and site search", path: "index.html", icon: "Home.svg" };
   const navigationGroups = [
@@ -27,16 +27,26 @@
       { label: "Ports and Protocols", description: "Common ports and what to check", path: "Data/Guides/Ports_And_Protocols.html", icon: "Ports.svg" },
       { label: "Wireshark Filters", description: "Display and capture filters by task", path: "Data/Guides/Wireshark_Filters.html", icon: "Wireshark.svg" }
     ] },
-    { key: "tools", label: "Tools", sections: ["kali-tools", "attack-index", "websites", "utilities", "cheat-sheet"], items: [
+    { key: "ai-security", label: "AI Security", sections: ["ai-security"], items: [
+      { label: "AI Security Overview", description: "LLM attack surface, OWASP LLM Top 10 and ATLAS", path: "Data/AI_Security/Overview.html", icon: "AiSecurity.svg", isOverview: true },
+      { label: "Prompt Injection", description: "Direct and indirect injection, leaks and defenses", path: "Data/AI_Security/Prompt_Injection.html", icon: "PromptInjection.svg" },
+      { label: "Agent and Tool Attacks", description: "Excessive agency, MCP, RAG and output handling", path: "Data/AI_Security/Agent_And_Tool_Attacks.html", icon: "AiAgent.svg" },
+      { label: "AI Red Teaming", description: "Method, checklist, garak, PyRIT and promptfoo", path: "Data/AI_Security/AI_Red_Teaming.html", icon: "AiRedTeam.svg" },
+      { label: "AI Labs", description: "Legal places to practice AI hacking", path: "Data/AI_Security/AI_Labs.html", icon: "AiLabs.svg" }
+    ] },
+    { key: "tools", label: "Tools", sections: ["kali-tools", "attack-index", "command-builder", "websites", "utilities", "cheat-sheet"], items: [
       { label: "Kali Tools", description: "Tools for each phase of an assessment", path: "Data/Kali_Tools.html", icon: "KaliLinux.svg" },
+      { label: "Command Builder", description: "Build tool commands with every flag explained", path: "Data/Command_Builder.html", icon: "CommandBuilder.svg" },
       { label: "ATT&CK Index", description: "Every tagged technique, grouped by tactic", path: "Data/Attack_Index.html", icon: "Shield.svg" },
       { label: "Utilities", description: "Decoders, regex, CIDR, CVSS 4.0 and more", path: "Data/Utilities.html", icon: "Utilities.svg" },
       { label: "My Cheat Sheet", description: "Everything you starred, ready to print", path: "Data/My_Cheat_Sheet.html", icon: "Star.svg" },
       { label: "Cyber Websites", description: "Labs, CTFs, threat intel and OSINT", path: "Data/Cyber_Websites.html", icon: "Globe.svg" }
     ] },
-    { key: "learn", label: "Learn", sections: ["start-here", "study-planner", "roadmap", "awareness", "glossary", "about", "changelog"], items: [
+    { key: "learn", label: "Learn", sections: ["start-here", "study-planner", "practice-quiz", "incident-response", "roadmap", "awareness", "glossary", "about", "changelog"], items: [
       { label: "Start Here", description: "Guided paths for your role", path: "Data/Start_Here.html", icon: "StartHere.svg" },
       { label: "Study Planner", description: "A weekly schedule you can export", path: "Data/Study_Planner.html", icon: "Calendar.svg" },
+      { label: "Practice Quizzes", description: "263 questions on 11 topics with explanations", path: "Data/Practice_Quiz.html", icon: "Quiz.svg" },
+      { label: "Incident Response", description: "Checklists for phishing, ransomware and more", path: "Data/Incident_Response.html", icon: "IncidentResponse.svg" },
       { label: "Certification Roadmap", description: "Certifications by career track and level", path: "Data/cyber_roadmap.html", icon: "Roadmap.svg" },
       { label: "Personal Security", description: "Passwords, passkeys, phishing and backups", path: "Data/Maximum_Security.html", icon: "Awareness.svg" },
       { label: "Glossary", description: "Security terms in plain language", path: "Data/Glossary.html", icon: "Glossary.svg" },

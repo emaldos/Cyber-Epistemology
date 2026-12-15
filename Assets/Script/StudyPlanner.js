@@ -142,12 +142,19 @@
     if (/^[=+\-@\t\r]/.test(text)) text = "'" + text;
     return "\"" + text.replace(/"/g, "\"\"") + "\"";
   };
-  const buildCsv = (plan, options = {}) => {
+  const buildExportTable = (plan, options = {}) => {
     const resolveSitePath = options.resolveSitePath || (path => path);
     const doneWeeks = new Set(options.doneWeeks || []);
     const header = ["Week", "Start", "End", "Type", "Topic", "What to do", "Site pages", "Study from", "Practice on", "Hours", "Milestones", "Done"];
     const rows = plan.weeks.map(week => [week.number, week.startDate, week.endDate, kindLabels[week.kind], week.topic, week.activities.join("\n"), week.sitePages.map(page => describeSitePage(page, resolveSitePath)).join("\n"), week.studyFrom.map(describeLink).join("\n"), week.practiceOn.map(describePractice).join("\n"), week.hours, week.milestones.join("\n"), doneWeeks.has(week.number) ? "Yes" : "No"]);
-    return "\uFEFF" + [header, ...rows].map(row => row.map(escapeCsvCell).join(",")).join("\r\n") + "\r\n";
+    return [header, ...rows];
+  };
+  const buildCsv = (plan, options = {}) => "\uFEFF" + buildExportTable(plan, options).map(row => row.map(escapeCsvCell).join(",")).join("\r\n") + "\r\n";
+  const buildWorkbookSheets = (plan, options = {}) => {
+    const doneWeeks = new Set(options.doneWeeks || []);
+    const summary = [["Plan", "Value"], ["Field", plan.fieldName], ["Starting level", options.levelLabel || plan.levelId], ["Hours per week", plan.hoursPerWeek], ["Start", plan.startDate], ["End", plan.endDate], ["Total weeks", plan.weeks.length], ["Total hours", plan.totalHours], ["Weeks done", doneWeeks.size], ["Made with", "Cyber Epistemology Study Planner"]];
+    const milestones = [["Week", "Week ends", "Milestone"], ...plan.milestones.map(milestone => [milestone.week, milestone.endDate, milestone.text])];
+    return [{ name: "Schedule", hasHeader: true, rows: buildExportTable(plan, options), columnWidths: [7, 11, 11, 12, 34, 48, 40, 44, 44, 7, 40, 7] }, { name: "Milestones", hasHeader: true, rows: milestones, columnWidths: [7, 12, 70] }, { name: "Summary", hasHeader: true, rows: summary, columnWidths: [18, 50] }];
   };
   const escapeMarkdownCell = value => String(value).replace(/\|/g, "\\|").replace(/\r?\n/g, "<br>");
   const escapeMarkdownLabel = value => String(value).replace(/([\\[\]])/g, "\\$1");
@@ -207,7 +214,7 @@
     lines.push("END:VCALENDAR");
     return lines.map(foldIcsLine).join("\r\n") + "\r\n";
   };
-  window.studyPlanner = Object.freeze({ parseIsoDate, formatIsoDate, toMonday, nextMonday, buildSchedule, buildCsv, buildMarkdown, buildIcs, foldIcsLine, escapeIcsText, escapeCsvCell });
+  window.studyPlanner = Object.freeze({ parseIsoDate, formatIsoDate, toMonday, nextMonday, buildSchedule, buildExportTable, buildCsv, buildWorkbookSheets, buildMarkdown, buildIcs, foldIcsLine, escapeIcsText, escapeCsvCell });
   const data = window.studyPlanData;
   const form = document.querySelector("[data-study-form]");
   if (!data || !form) return;
@@ -394,6 +401,14 @@
     "export-csv": () => {
       downloadFile(fileBaseName() + ".csv", buildCsv(state.plan, exportOptions()), "text/csv;charset=utf-8");
       announce("CSV file downloaded.");
+    },
+    "export-excel": () => {
+      if (!window.excelWorkbook) {
+        announce("The Excel export could not load. Use Export CSV instead.");
+        return;
+      }
+      downloadFile(fileBaseName() + ".xlsx", window.excelWorkbook.build({ sheets: buildWorkbookSheets(state.plan, exportOptions()), title: "Study plan: " + state.plan.fieldName }), window.excelWorkbook.mimeType);
+      announce("Excel workbook downloaded with " + state.plan.weeks.length + " weeks.");
     },
     "export-markdown": () => {
       downloadFile(fileBaseName() + ".md", buildMarkdown(state.plan, exportOptions()), "text/markdown;charset=utf-8");
