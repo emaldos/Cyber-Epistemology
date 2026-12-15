@@ -1,0 +1,19 @@
+.attack-tactic-nav { margin: var(--space-4) 0 var(--space-3); }
+.attack-tactic-nav + .button-row { margin: 0 0 var(--space-4); }
+.attack-tactic-count { padding: 0 7px; border-radius: var(--radius-small); font-family: var(--font-mono); font-size: var(--font-size-tiny); font-weight: 700; color: var(--color-attack); background: var(--color-attack-soft); white-space: nowrap; }
+.attack-technique-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.attack-technique-list .disclosure + .disclosure { margin-top: 0; }
+.attack-technique { scroll-margin-top: calc(var(--topbar-height) + var(--space-4)); }
+.attack-technique > summary { justify-content: flex-start; flex-wrap: wrap; gap: 4px 10px; }
+.attack-technique > summary::after { margin-left: 4px; }
+.attack-technique-id { flex: 0 0 auto; min-width: 86px; font-family: var(--font-mono); font-size: var(--font-size-small); font-weight: 700; color: var(--color-attack); }
+.attack-technique-name { flex: 1 1 180px; min-width: 0; font-weight: 600; }
+.attack-technique-count { flex: 0 0 auto; margin-left: auto; font-family: var(--font-mono); font-size: var(--font-size-tiny); font-weight: 400; color: var(--color-text-soft); white-space: nowrap; }
+.attack-technique[open] { border-color: var(--color-border-strong); }
+.attack-technique-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 var(--space-3); }
+.attack-technique-facts .attack-tag, .attack-technique-facts .tag { margin: 0; }
+.panel .attack-place-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-border-subtle); }
+.panel .attack-place { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2px var(--space-4); align-items: baseline; margin: 0; padding: 7px 0; border-bottom: 1px solid var(--color-border-subtle); }
+.attack-place-link { min-width: 0; font-family: var(--font-mono); font-size: var(--font-size-small); overflow-wrap: anywhere; }
+.attack-place-context { min-width: 0; font-size: var(--font-size-small); color: var(--color-text-muted); overflow-wrap: anywhere; }
+@media (max-width: 760px) { .panel .attack-place { grid-template-columns: minmax(0, 1fr); } .attack-technique-id { min-width: 0; } .attack-technique-name { flex-basis: 100%; order: 3; } }

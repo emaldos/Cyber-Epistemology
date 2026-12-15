@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog | Cyber Epistemology</title>
+<meta name="description" content="What changed in each version of Cyber Epistemology, from the first upload to the V3.1 redesign.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../Manifest.webmanifest">
+<script src="../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../Assets/Style/Site.css">
+<link rel="stylesheet" href="../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../Assets/Style/ReviewedDates.css">
+<script src="../Assets/Script/SearchEngine.js" defer></script>
+<script src="../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../Assets/Script/Site.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../" data-section="changelog" data-prompt="generic" data-no-stars>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="skip">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-separator">/</span><span>About</span><span class="breadcrumb-separator">/</span><span>Changelog</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../Assets/Icon/Calendar.svg" alt="">
+<div>
+<p class="hero-eyebrow">About</p>
+<h1 class="hero-title">Changelog</h1>
+</div>
+</div>
+<p class="hero-lead">What changed in each version, newest first. The full history lives in the commits on GitHub.</p>
+<div class="hero-meta"><span class="badge">Latest: V3.1, December 2026</span><span class="badge">Started November 2025</span></div>
+<div class="button-row">
+<a class="link-button" href="https://github.com/emaldos/Cyber-Epistemology/commits/main/">Commit history on GitHub</a>
+<a class="link-button" href="About.html">About the project</a>
+</div>
+</section>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<section class="panel" id="version-3-1">
+<h2 class="panel-title">V3.1</h2>
+<p class="panel-lead"><span class="tag tag-low">December 2026</span> A redesign of the interface, faster search and new tools.</p>
+<h3>Redesign</h3>
+<ul class="checklist">
+<li>Dark, light and high contrast themes, remembered in your browser.</li>
+<li>Tables fit the screen on phones, tablets and computers with no sideways scrolling, keep their headers in view and turn into cards on small screens. A compact option shows more rows.</li>
+<li>Study Planner weeks are now short rows that open to show what to do, what to read and where to practice.</li>
+<li>Long pages have a section list that follows you, sections you can fold, and a Sections button on phones and tablets.</li>
+<li>A color for each part of the site, calmer content pages and pages that load much faster.</li>
+</ul>
+<h3>New</h3>
+<ul class="checklist">
+<li>Search loads only when you use it, forgives typos and filters by Commands, OS paths, Tools, Guides, Learn or Glossary.</li>
+<li>Continue where you left off and recently viewed pages on the home page.</li>
+<li><a href="Utilities.html">Utilities</a>: recipe decoder, regex tester, CIDR tools, password strength, defang and refang, and a CVSS 4.0 calculator.</li>
+<li><a href="Attack_Index.html">ATT&amp;CK Index</a>: every technique tagged on the site, grouped by tactic.</li>
+<li><a href="My_Cheat_Sheet.html#your-data">Your Data</a>: one backup file for stars, study plan, reading history and settings.</li>
+<li>Each section shows when it was last reviewed.</li>
+<li>Changelog: this page.</li>
+</ul>
+<h3>Behind the scenes</h3>
+<ul class="checklist">
+<li>GitHub checks on every push rebuild the generated files and run the site checks, and a weekly job tests the external links.</li>
+</ul>
+</section>
+<section class="panel" id="version-3">
+<h2 class="panel-title">V3</h2>
+<p class="panel-lead"><span class="tag">November 2026</span> A full rebuild: one shared design, site search, new guides and tools, and offline use.</p>
+<ul>
+<li>Shared styles and scripts for every page, with local SVG icons and no online dependencies.</li>
+<li>Search across the whole site with <code>/</code> or <code>Ctrl K</code>, plus a filter on every page.</li>
+<li>Guides: Cloud Security, Ports and Protocols, Wireshark Filters.</li>
+<li>Study Planner with exports to CSV, Markdown, calendar and PDF.</li>
+<li>Utilities that run in the browser: encode and decode, hashes, JWT, subnets, timestamps.</li>
+<li>My Cheat Sheet: star any row and print, export or back it up.</li>
+<li>Start Here reading paths, a Glossary and a macOS Terminal cheat sheet.</li>
+<li>MITRE ATT&amp;CK tags on paths, tools and commands.</li>
+<li>Works offline after the first visit and installs as an app.</li>
+<li>Every page reviewed against vendor documentation, with build and check tools in <code>Tools/</code>.</li>
+</ul>
+</section>
+<section class="panel" id="version-2">
+<h2 class="panel-title">V2</h2>
+<p class="panel-lead"><span class="tag">November 2025 to January 2026</span> More sections and a proper home page.</p>
+<ul>
+<li>New pages: Cyber Websites, Personal Security (awareness) and the Certification Roadmap.</li>
+<li>Commands overview comparing Bash, PowerShell and CMD.</li>
+<li><code>Home.html</code> became <code>index.html</code>, so the site opens directly on GitHub Pages.</li>
+<li>Home page layout and styles reworked.</li>
+</ul>
+</section>
+<section class="panel" id="version-1">
+<h2 class="panel-title">V1</h2>
+<p class="panel-lead"><span class="tag">November 2025</span> The first upload: a dark, plain HTML and CSS reference.</p>
+<ul>
+<li>Security paths for Windows 11, Windows Server, macOS, iOS, Android, Ubuntu Server and Kali Linux.</li>
+<li>Command cheat sheets for Bash, PowerShell and CMD.</li>
+<li>Kali Tools grouped by category.</li>
+<li>A home page linking every section, and an About page.</li>
+</ul>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

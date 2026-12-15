@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certification Roadmap | Cyber Epistemology</title>
+<meta name="description" content="Interactive cybersecurity career and certification roadmap for November 2026: 28 security roles from SOC analyst to CISO, each mapped to current core, recommended and optional certifications.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../Manifest.webmanifest">
+<script src="../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../Assets/Style/Site.css">
+<link rel="stylesheet" href="../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../Assets/Style/ReviewedDates.css">
+<link rel="stylesheet" href="../Assets/Style/Roadmap.css">
+<script src="../Assets/Script/SearchEngine.js" defer></script>
+<script src="../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../Assets/Script/Site.js" defer></script>
+<script src="../Assets/Script/RoadmapData.js" defer></script>
+<script src="../Assets/Script/Roadmap.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../" data-section="roadmap">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="2026-11">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-separator">/</span><span>Roadmap</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../Assets/Icon/Roadmap.svg" alt="">
+<div>
+<p class="hero-eyebrow">Roadmap</p>
+<h1 class="hero-title">Cybersecurity Certification Roadmap</h1>
+</div>
+</div>
+<p class="hero-lead">Pick a security job and see the certifications it needs, or pick a certification and see the jobs it leads to. Every certification was checked against its official page, with renamed and retired exams updated.</p>
+<div class="hero-meta"><span class="badge">28 roles</span><span class="badge">163 certifications</span><span class="badge">8 career paths</span><span class="badge" data-reviewed-summary>Reviewed November 2026</span></div>
+<label class="page-filter"><img src="../Assets/Icon/Search.svg" alt=""><input type="search" placeholder="Filter this page, for example: renewal" data-page-filter aria-label="Filter this page"><span class="page-filter-count" data-page-filter-count></span></label>
+</section>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<section class="panel" id="how-to-use">
+<h2 class="panel-title">How to Use the Roadmap</h2>
+<p class="panel-lead">Start from the job you want, not from a list of exams.</p>
+<ol class="steps">
+<li><strong>Pick a role:</strong> filter by category or seniority, or search for a skill or a certification such as OSCP or SC-200.</li>
+<li><strong>Read the role:</strong> prerequisites come first, then the core certifications employers ask for most, then recommended and optional ones.</li>
+<li><strong>Open a certification:</strong> select any certification to see its provider, level, exam format, official page and every role that uses it.</li>
+<li><strong>Walk the path:</strong> use Next roles or the career paths to move from junior to senior, for example SOC Analyst Tier 1 to Tier 2 to Threat Hunter.</li>
+<li><strong>Share the view:</strong> filters, the selected role and the open certification are kept in the page address, so a bookmark or a shared link opens the same view.</li>
+</ol>
+<div class="callout callout-tip"><p><strong>Tip:</strong> certifications get you past the CV filter, labs and write-ups get you through the interview. Pair every exam with something you built, defended or broke yourself.</p></div>
+</section>
+<section class="panel" id="roles">
+<h2 class="panel-title">Pick a Role</h2>
+<p class="panel-lead">Roles are grouped by category and ordered from entry level to expert.</p>
+<div class="roadmap-controls">
+<div class="roadmap-filter-buttons" role="group" aria-label="Filter roles by category">
+<button class="roadmap-filter-button" type="button" data-roadmap-category="" aria-pressed="true">All</button>
+<button class="roadmap-filter-button" type="button" data-roadmap-category="Defense" aria-pressed="false">Defense</button>
+<button class="roadmap-filter-button" type="button" data-roadmap-category="Offense" aria-pressed="false">Offense</button>
+<button class="roadmap-filter-button" type="button" data-roadmap-category="Cloud and Engineering" aria-pressed="false">Cloud and Engineering</button>
+<button class="roadmap-filter-button" type="button" data-roadmap-category="Governance and Leadership" aria-pressed="false">Governance and Leadership</button>
+</div>
+<div class="roadmap-control-row">
+<label class="roadmap-field"><span class="roadmap-field-label">Seniority</span><select class="roadmap-select" data-roadmap-seniority>
+<option value="">All seniority levels</option>
+<option value="Entry">Entry</option>
+<option value="Mid">Mid</option>
+<option value="Senior">Senior</option>
+<option value="Expert">Expert</option>
+</select></label>
+<label class="roadmap-field roadmap-field-wide"><span class="roadmap-field-label">Search roles</span><input class="roadmap-input" type="search" placeholder="Job, skill or certification, for example: OSCP" autocomplete="off" data-roadmap-search></label>
+</div>
+<p class="roadmap-count" data-roadmap-role-count aria-live="polite"></p>
+</div>
+<div class="roadmap-roles" data-roadmap-roles></div>
+<noscript><div class="callout callout-warning"><p><strong>JavaScript is off:</strong> the role picker needs JavaScript. The starting paths, level legend and tips below work without it.</p></div></noscript>
+</section>
+<section class="panel" id="role-details">
+<h2 class="panel-title">Role Details</h2>
+<p class="panel-lead">What the job does, the skills it needs and its certifications by priority.</p>
+<div class="roadmap-detail" data-roadmap-role-detail aria-live="polite"></div>
+</section>
+<section class="panel" id="career-paths">
+<h2 class="panel-title">Career Paths</h2>
+<p class="panel-lead">Common progressions from a first job to a senior role. Select a step to open that role.</p>
+<div class="roadmap-paths" data-roadmap-paths></div>
+</section>
+<section class="panel" id="certifications">
+<h2 class="panel-title">Find a Certification</h2>
+<p class="panel-lead">Every certification in the roadmap. Open one to see the roles that use it and how much they rely on it.</p>
+<div class="roadmap-controls">
+<div class="roadmap-control-row">
+<label class="roadmap-field"><span class="roadmap-field-label">Level</span><select class="roadmap-select" data-roadmap-level>
+<option value="">All levels</option>
+<option value="Foundation">Foundation</option>
+<option value="Associate">Associate</option>
+<option value="Professional">Professional</option>
+<option value="Expert">Expert</option>
+</select></label>
+<label class="roadmap-field roadmap-field-wide"><span class="roadmap-field-label">Search certifications</span><input class="roadmap-input" type="search" placeholder="Name, provider or exam code, for example: SY0-801" autocomplete="off" data-roadmap-certification-search></label>
+</div>
+<p class="roadmap-count" data-roadmap-certification-count aria-live="polite"></p>
+</div>
+<div class="roadmap-certifications" data-roadmap-certifications></div>
+</section>
+<section class="panel" id="levels">
+<h2 class="panel-title">Level Legend</h2>
+<p class="panel-lead">How certifications, roles and priorities are labeled on this page.</p>
+<h3>Certification levels</h3>
+<div class="definition-grid">
+<div class="definition"><span class="definition-term">Foundation</span><span class="definition-text">No experience needed. Proves you know the vocabulary and the basics, for example Security+, ISC2 CC or eJPT.</span></div>
+<div class="definition"><span class="definition-term">Associate</span><span class="definition-text">Job ready for a first or second security role, usually 0 to 2 years of experience, for example CySA+, BTL1 or SC-200.</span></div>
+<div class="definition"><span class="definition-term">Professional</span><span class="definition-text">Established practitioner. Hard practical exams or several years of required experience, for example OSCP+, GCIH or CISA.</span></div>
+<div class="definition"><span class="definition-term">Expert</span><span class="definition-text">Senior specialist or leadership level, for example OSEP, GREM, CISSP or CISM.</span></div>
+</div>
+<h3>Role seniority</h3>
+<div class="definition-grid">
+<div class="definition"><span class="definition-term">Entry</span><span class="definition-text">First security job, often after help desk, system administration or a degree.</span></div>
+<div class="definition"><span class="definition-term">Mid</span><span class="definition-text">Two to five years in security, works independently.</span></div>
+<div class="definition"><span class="definition-term">Senior</span><span class="definition-text">Leads investigations or engagements and mentors others.</span></div>
+<div class="definition"><span class="definition-term">Expert</span><span class="definition-text">Top of a track: research, architecture or leadership.</span></div>
+</div>
+<h3>Priority within a role</h3>
+<div class="definition-grid">
+<div class="definition"><span class="definition-term">Prerequisite</span><span class="definition-text">Knowledge to have before you start the role. Skip it if you already have the skills.</span></div>
+<div class="definition"><span class="definition-term">Core</span><span class="definition-text">The certifications job ads ask for most for this role. Start here.</span></div>
+<div class="definition"><span class="definition-term">Recommended</span><span class="definition-text">Strong additions that deepen the role or match a common employer tool set.</span></div>
+<div class="definition"><span class="definition-term">Optional</span><span class="definition-text">Specialist, vendor specific or nice to have. Take them when your job uses that area.</span></div>
+</div>
+</section>
+<section class="panel" id="starting-paths">
+<h2 class="panel-title">Suggested Starting Paths</h2>
+<p class="panel-lead">A realistic order for the four most common goals, plus GRC and web testing.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Goal</th><th>Start with</th><th>Then</th><th>Then aim for</th></tr></thead>
+<tbody>
+<tr><td>Complete beginner</td><td>CompTIA Tech+ or A+, then Network+</td><td>Security+ (SY0-801) or ISC2 CC</td><td>The first core certification of the role you want</td></tr>
+<tr><td>SOC analyst</td><td>Network+ and Security+</td><td>BTL1, CCNA Cybersecurity or SC-200</td><td>CySA+ (CS0-004), GCIH or HTB CDSA</td></tr>
+<tr><td>Penetration tester</td><td>Network+, Linux Essentials, then eJPT or PJPT</td><td>PNPT or eCPPT</td><td>OSCP+ or HTB CPTS, then CRTP, OSEP or CRTO</td></tr>
+<tr><td>Cloud security</td><td>Security+ and AWS Cloud Practitioner, AZ-900 or Cloud Digital Leader</td><td>AWS Solutions Architect Associate, AZ-104 or Google Associate Cloud Engineer</td><td>AWS Security Specialty, SC-500 or Google Professional Cloud Security Engineer, then CCSP</td></tr>
+<tr><td>GRC and audit</td><td>ISC2 CC and Security+</td><td>ISO/IEC 27001 Lead Implementer or Lead Auditor</td><td>CISA or CRISC, then CISM or CISSP</td></tr>
+<tr><td>Web application testing</td><td>eJPT and the free PortSwigger Web Security Academy</td><td>BSCP, HTB CWES or OSWA</td><td>OSWE or HTB CWEE</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-warning"><p><strong>Authorized use only:</strong> practice offensive techniques in labs, on systems you own, or on systems you have written permission to test.</p></div>
+</section>
+<section class="panel" id="choosing">
+<h2 class="panel-title">Choosing Certifications</h2>
+<p class="panel-lead">Cost, renewal, exam style and what employers actually filter on.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Factor</th><th>What to check</th></tr></thead>
+<tbody>
+<tr><td>Hands-on versus multiple choice</td><td>Practical exams (OSCP+, CPTS, BTL1, CKS, BSCP) prove you can do the work. Multiple choice exams (Security+, CISSP, CISM, cloud specialty exams) prove breadth and pass HR filters. Most careers need some of both.</td></tr>
+<tr><td>Cost</td><td>Compare the exam price, retake fee, required training and lab time. GIAC with SANS training costs the most. Many employers pay for exams, so ask before you buy.</td></tr>
+<tr><td>Renewal and yearly fees</td><td>Some certifications expire and need continuing education credits and a yearly fee. Budget for the renewal, not only the first exam. See the renewal table below.</td></tr>
+<tr><td>Experience requirements</td><td>CISSP, CISM, CISA, CCSP and CRISC require years of verified experience. You can pass early and become an associate or wait for the full credential.</td></tr>
+<tr><td>Job ads in your region</td><td>Search 20 job ads for the role you want and count which certifications appear. That list beats any ranking.</td></tr>
+<tr><td>Government and defense roles</td><td>US DoD roles map certifications to work roles under DoD Manual 8140.03. Check the current qualification matrix before you choose.</td></tr>
+<tr><td>Vendor neutral versus vendor specific</td><td>Vendor neutral certifications travel between employers. Vendor certifications (Microsoft, AWS, Splunk, CrowdStrike, Palo Alto) are worth more when the job uses that product.</td></tr>
+</tbody>
+</table>
+</div>
+<h3>Renewal at a glance</h3>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Provider</th><th>Validity</th><th>How to renew</th></tr></thead>
+<tbody>
+<tr><td>CompTIA</td><td>3 years for A+, Network+, Security+ and higher</td><td>Continuing education units, a CertMaster CE course or a higher CompTIA certification</td></tr>
+<tr><td>ISC2</td><td>3 year cycle</td><td>CPE credits plus an annual maintenance fee</td></tr>
+<tr><td>ISACA</td><td>3 year cycle</td><td>20 CPE hours a year, 120 per cycle, plus an annual maintenance fee</td></tr>
+<tr><td>GIAC</td><td>4 years</td><td>36 CPE credits or a retake, plus a renewal fee</td></tr>
+<tr><td>Microsoft</td><td>1 year for role based certifications, fundamentals do not expire</td><td>Free online renewal assessment on Microsoft Learn</td></tr>
+<tr><td>AWS</td><td>3 years</td><td>Pass the current version of the exam or a higher level exam</td></tr>
+<tr><td>OffSec</td><td>OSCP+ 3 years, OSCP and most other OffSec certifications do not expire</td><td>Pass OSEP, OSWA, OSED or OSEE, or complete the OffSec CPE program</td></tr>
+<tr><td>Hack The Box</td><td>Does not expire</td><td>No renewal needed</td></tr>
+</tbody>
+</table>
+</div>
+<ul class="checklist">
+<li>Pick one track and finish its first core certification before collecting fundamentals from every vendor.</li>
+<li>Book the exam date when you start studying. A deadline keeps the plan honest.</li>
+<li>Keep notes and lab write-ups while you study. They become your portfolio and your interview stories.</li>
+<li>Check the exam objectives version (for example SY0-801 or CS0-004) before you buy books or courses.</li>
+</ul>
+</section>
+<section class="panel" id="changes">
+<h2 class="panel-title">Renamed and Retired</h2>
+<p class="panel-lead">Changes since older roadmaps, including the V2 version of this page.</p>
+<div class="table-wrap">
+<table class="data-table">
+<thead><tr><th>Before</th><th>Now</th><th>Since</th></tr></thead>
+<tbody>
+<tr><td>CompTIA Security+ SY0-701</td><td>SY0-801 (V8). SY0-701 stays available during the overlap</td><td>17 November 2026</td></tr>
+<tr><td>CompTIA CySA+ CS0-003</td><td>CS0-004 (V4)</td><td>June 2026</td></tr>
+<tr><td>CompTIA CASP+</td><td>CompTIA SecurityX (CAS-005)</td><td>December 2024</td></tr>
+<tr><td>CompTIA ITF+</td><td>CompTIA Tech+ (FC0-U71)</td><td>2024</td></tr>
+<tr><td>Cisco CyberOps Associate</td><td>Cisco CCNA Cybersecurity, same 200-201 exam</td><td>February 2026</td></tr>
+<tr><td>Microsoft AZ-500 Azure Security Engineer</td><td>Retired. Successor: SC-500 Cloud and AI Security Engineer</td><td>31 August 2026</td></tr>
+<tr><td>Microsoft SC-400</td><td>SC-401 Information Security Administrator</td><td>2025</td></tr>
+<tr><td>Microsoft MS-900</td><td>Retired</td><td>31 March 2026</td></tr>
+<tr><td>AWS SysOps Administrator Associate</td><td>AWS CloudOps Engineer Associate (SOA-C03)</td><td>30 September 2025</td></tr>
+<tr><td>AWS Security Specialty SCS-C02</td><td>SCS-C03</td><td>2 December 2025</td></tr>
+<tr><td>OffSec OSCP</td><td>New passes award OSCP+ (3 years) together with OSCP</td><td>1 November 2024</td></tr>
+<tr><td>OffSec OSMR (EXP-312)</td><td>Paused. No new OSMR exams, content moved to Learn subscriptions</td><td>2 November 2025</td></tr>
+<tr><td>HTB CBBH</td><td>HTB CWES (Certified Web Exploitation Specialist)</td><td>1 October 2025</td></tr>
+<tr><td>Zero-Point CRTO II</td><td>CRTL (Certified Red Team Lead) for Red Team Ops II</td><td>Current name</td></tr>
+<tr><td>Security Blue Team</td><td>Centri. BTL1 and BTL2 unchanged</td><td>1 June 2026</td></tr>
+<tr><td>TCM PJWT, PJMT, PJSA, PWPT, PJMR, PJOR</td><td>PWPA, PMPA, PSAA, PWPP, PMRP, PORP</td><td>November 2024</td></tr>
+<tr><td>Palo Alto PCNSE</td><td>Retired. Closest match: Next-Generation Firewall Engineer</td><td>31 July 2025</td></tr>
+<tr><td>Fortinet FCA, FCP, FCSS and FCX</td><td>NSE 1 to NSE 8 levels</td><td>15 July 2026</td></tr>
+<tr><td>Splunk Enterprise Security Certified Admin</td><td>Legacy. Splunk points to Cybersecurity Defense Analyst and Defense Engineer</td><td>2026</td></tr>
+<tr><td>ISC2 CAP</td><td>ISC2 CGRC</td><td>2023</td></tr>
+<tr><td>INE eCPTX, eCXD, eCRE and eCMAP</td><td>Not in the current INE catalog, removed from this roadmap</td><td>Before 2026</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+<dialog class="roadmap-dialog" id="certification-dialog" aria-labelledby="certification-dialog-title" data-roadmap-dialog>
+<div class="roadmap-dialog-header">
+<h2 class="roadmap-dialog-title" id="certification-dialog-title" data-roadmap-dialog-title>Certification</h2>
+<button class="icon-button" type="button" aria-label="Close details" data-roadmap-dialog-close><img src="../Assets/Icon/Close.svg" alt=""></button>
+</div>
+<div class="roadmap-dialog-body" data-roadmap-dialog-body></div>
+</dialog>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

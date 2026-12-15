@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATT&amp;CK Index | Cyber Epistemology</title>
+<meta name="description" content="Every MITRE ATT&amp;CK technique tagged on the site, grouped by tactic in matrix order, with links to the paths, tools and commands where each one is covered.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../Manifest.webmanifest">
+<script src="../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../Assets/Style/Site.css">
+<link rel="stylesheet" href="../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../Assets/Style/ReviewedDates.css">
+<link rel="stylesheet" href="../Assets/Style/AttackIndex.css">
+<script src="../Assets/Script/AttackIndexData.js" defer></script>
+<script src="../Assets/Script/AttackIndex.js" defer></script>
+<script src="../Assets/Script/SearchEngine.js" defer></script>
+<script src="../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../Assets/Script/Site.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../" data-section="attack-index" data-prompt="generic" data-no-stars>
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="skip">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-separator">/</span><span>Tools</span><span class="breadcrumb-separator">/</span><span>ATT&amp;CK Index</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../Assets/Icon/Shield.svg" alt="">
+<div>
+<p class="hero-eyebrow">Tools</p>
+<h1 class="hero-title">ATT&amp;CK Index</h1>
+</div>
+</div>
+<p class="hero-lead">Every MITRE ATT&amp;CK technique tagged on this site, grouped by tactic in matrix order. Open a technique to see the paths, tools and commands where it is covered.</p>
+<div class="hero-meta"><span class="badge" data-attack-count="techniques">Techniques</span><span class="badge" data-attack-count="places">Places</span><span class="badge" data-attack-count="pages">Pages</span><span class="badge" data-attack-count="version">ATT&amp;CK</span></div>
+<label class="page-filter"><img src="../Assets/Icon/Search.svg" alt=""><input type="search" placeholder="Filter techniques, for example: T1003 or kerberos" data-page-filter aria-label="Filter techniques"><span class="page-filter-count" data-page-filter-count></span></label>
+</section>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content" id="attack-index-content">
+<section class="panel" id="overview">
+<h2 class="panel-title">Tactics</h2>
+<p class="panel-lead">A tactic is the goal of an attacker at one stage, a technique is how they reach it. The number next to each tactic is how many techniques the site covers there.</p>
+<nav class="sub-nav attack-tactic-nav" aria-label="Tactics" data-attack-tactics></nav>
+<div class="button-row">
+<button class="link-button" type="button" data-attack-action="expand">Open every technique</button>
+<button class="link-button" type="button" data-attack-action="collapse">Close every technique</button>
+<a class="link-button" href="https://attack.mitre.org/matrices/enterprise/">Enterprise matrix</a>
+<a class="link-button" href="https://attack.mitre.org/matrices/mobile/">Mobile matrix</a>
+</div>
+<div class="callout callout-tip"><p><strong>How to read it:</strong> a technique that serves more than one tactic is listed under each of them. Tactics follow ATT&amp;CK v20, where Defense Evasion became Stealth and Defense Impairment. Android and iOS techniques come from the Mobile matrix and carry a Mobile tag. Add a technique id to the address, for example <code>Attack_Index.html#T1003.002</code>, to link straight to it.</p></div>
+<div class="callout"><p><strong>Coverage is not completeness.</strong> This index lists what the site tags, not the whole matrix. It is rebuilt from the pages with <code>python Tools/BuildAttackIndex.py</code>.</p></div>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

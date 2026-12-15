@@ -1,0 +1,33 @@
+name: Check Site
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  check-site:
+    name: Rebuild generated files and check the site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild the search index
+        run: python Tools/BuildSearchIndex.py
+      - name: Rebuild the ATT&CK index
+        run: python Tools/BuildAttackIndex.py
+      - name: Rebuild the offline file list
+        run: python Tools/BuildOfflineFiles.py
+      - name: Fail if the generated files were not rebuilt
+        run: git diff --exit-code -- Assets/Script/SearchIndex Assets/Script/AttackIndexData.js Assets/Script/OfflineFiles.js
+      - name: Check the site
+        run: python Tools/CheckSite.py
+      - name: Check review dates
+        run: python Tools/CheckReviewedDates.py --strict

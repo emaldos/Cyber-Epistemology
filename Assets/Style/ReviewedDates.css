@@ -1,0 +1,5 @@
+.panel > .reviewed-badge { display: inline-flex; align-items: center; margin: 0 0 10px; padding: 1px 9px; border: 1px solid var(--color-border); border-radius: 999px; background: var(--color-surface); color: var(--color-text-muted); font-size: 0.72rem; line-height: 1.6; white-space: nowrap; }
+.panel > .reviewed-badge.is-stale { border-color: var(--color-accent); color: var(--color-text); }
+@media print {
+  .panel > .reviewed-badge { border: 0; padding: 0; }
+}

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Utilities | Cyber Epistemology</title>
+<meta name="description" content="Offline security utilities: encode and decode, recipe decoder, hash generator and identifier, JWT decoder, subnet and CIDR tools, timestamp converter, regex tester, password strength checker, defang and refang, and a CVSS 4.0 calculator. Everything runs in your browser.">
+<meta name="theme-color" content="#0a0e17">
+<link rel="icon" href="../Assets/Image/Favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../Assets/Image/AppleTouchIcon.png">
+<link rel="manifest" href="../Manifest.webmanifest">
+<script src="../Assets/Script/Theme.js"></script>
+<link rel="stylesheet" href="../Assets/Style/Site.css">
+<link rel="stylesheet" href="../Assets/Style/SearchEngine.css">
+<link rel="stylesheet" href="../Assets/Style/ReviewedDates.css">
+<link rel="stylesheet" href="../Assets/Style/Utilities.css">
+<link rel="stylesheet" href="../Assets/Style/UtilitiesExtra.css">
+<script src="../Assets/Script/SearchEngine.js" defer></script>
+<script src="../Assets/Script/ReadingHistory.js" defer></script>
+<script src="../Assets/Script/ReviewedDates.js" defer></script>
+<script src="../Assets/Script/Site.js" defer></script>
+<script src="../Assets/Script/Utilities.js" defer></script>
+<script src="../Assets/Script/UtilitiesExtra.js" defer></script>
+</head>
+<body class="is-content-page" data-root="../" data-section="utilities">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header id="site-topbar"></header>
+<main class="page" id="main-content" data-reviewed="skip">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../index.html">Home</a><span class="breadcrumb-separator">/</span><span>Tools</span><span class="breadcrumb-separator">/</span><span>Utilities</span></nav>
+<section class="hero">
+<div class="hero-header">
+<img class="hero-icon" src="../Assets/Icon/Utilities.svg" alt="">
+<div>
+<p class="hero-eyebrow">Tools</p>
+<h1 class="hero-title">Utilities</h1>
+</div>
+</div>
+<p class="hero-lead">Everyday helpers for CTFs, assessments and incident response. Everything runs locally in your browser: nothing you paste here is uploaded, logged or sent anywhere, and the tools keep working offline.</p>
+<div class="hero-meta"><span class="badge">Runs locally</span><span class="badge">No uploads</span><span class="badge">Works offline</span><span class="badge">12 tools</span></div>
+</section>
+<div class="layout">
+<aside data-toc></aside>
+<div class="content">
+<section class="panel" id="encode-decode">
+<h2 class="panel-title">Encode and Decode</h2>
+<p>Convert text to and from Base64, Base64URL, URL encoding, HTML entities, hex and binary. Text is handled as UTF-8, so accents, symbols and emoji survive the round trip.</p>
+<div class="tool-form">
+<div class="tool-field">
+<label class="tool-label" for="codec-input">Input</label>
+<textarea class="tool-textarea" id="codec-input" rows="5" spellcheck="false" autocomplete="off"></textarea>
+</div>
+<div class="tool-grid">
+<div class="tool-field">
+<label class="tool-label" for="codec-format">Format</label>
+<select class="tool-select" id="codec-format">
+<option value="base64">Base64</option>
+<option value="base64url">Base64URL</option>
+<option value="url">URL encoding</option>
+<option value="html">HTML entities</option>
+<option value="hex">Hex</option>
+<option value="binary">Binary</option>
+</select>
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="button" id="codec-encode">Encode</button><button class="link-button" type="button" id="codec-decode">Decode</button><button class="link-button" type="button" id="codec-swap">Swap input and output</button><button class="link-button" type="button" id="codec-clear">Clear</button></div>
+<p class="tool-message" id="codec-message" role="status" hidden></p>
+<div class="tool-field">
+<label class="tool-label" for="codec-output">Output</label>
+<div class="tool-output-row">
+<textarea class="tool-textarea tool-output" id="codec-output" rows="5" spellcheck="false" readonly></textarea>
+<button class="copy-button" type="button" data-copy-target="codec-output" aria-label="Copy output" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</div>
+</section>
+<section class="panel" id="hash-generator">
+<h2 class="panel-title">Hash Generator</h2>
+<p>Hashes are calculated as you type. Text is hashed as UTF-8 bytes. SHA uses the browser Web Crypto API, MD5 is calculated in plain JavaScript.</p>
+<div class="callout callout-warning"><p>MD5 and SHA-1 are broken for collision resistance. Never use any fast hash on its own to store passwords: use Argon2id, scrypt or bcrypt.</p></div>
+<div class="tool-form">
+<div class="tool-field">
+<label class="tool-label" for="hash-input">Text to hash</label>
+<textarea class="tool-textarea" id="hash-input" rows="4" spellcheck="false" autocomplete="off"></textarea>
+</div>
+<div class="button-row"><button class="link-button" type="button" id="hash-clear">Clear</button></div>
+<p class="tool-message" id="hash-message" role="status" hidden></p>
+<div class="hash-list">
+<div class="hash-row"><label class="tool-label" for="hash-output-md5">MD5</label><input class="tool-input tool-output" id="hash-output-md5" type="text" readonly spellcheck="false"><button class="copy-button" type="button" data-copy-target="hash-output-md5" aria-label="Copy MD5" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button></div>
+<div class="hash-row"><label class="tool-label" for="hash-output-sha-1">SHA-1</label><input class="tool-input tool-output" id="hash-output-sha-1" type="text" readonly spellcheck="false"><button class="copy-button" type="button" data-copy-target="hash-output-sha-1" aria-label="Copy SHA-1" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button></div>
+<div class="hash-row"><label class="tool-label" for="hash-output-sha-256">SHA-256</label><input class="tool-input tool-output" id="hash-output-sha-256" type="text" readonly spellcheck="false"><button class="copy-button" type="button" data-copy-target="hash-output-sha-256" aria-label="Copy SHA-256" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button></div>
+<div class="hash-row"><label class="tool-label" for="hash-output-sha-384">SHA-384</label><input class="tool-input tool-output" id="hash-output-sha-384" type="text" readonly spellcheck="false"><button class="copy-button" type="button" data-copy-target="hash-output-sha-384" aria-label="Copy SHA-384" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button></div>
+<div class="hash-row"><label class="tool-label" for="hash-output-sha-512">SHA-512</label><input class="tool-input tool-output" id="hash-output-sha-512" type="text" readonly spellcheck="false"><button class="copy-button" type="button" data-copy-target="hash-output-sha-512" aria-label="Copy SHA-512" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button></div>
+</div>
+</div>
+</section>
+<section class="panel" id="hash-identifier">
+<h2 class="panel-title">Hash Identifier</h2>
+<p>Paste a hash to see the likely types based on its length, character set and prefix, with the hashcat mode where one is well known. Identification is a best guess: many types share the same length, so try the most likely candidates first.</p>
+<form class="tool-form" id="identify-form" novalidate>
+<div class="tool-field">
+<label class="tool-label" for="identify-input">Hash</label>
+<input class="tool-input" id="identify-input" type="text" spellcheck="false" autocomplete="off" placeholder="5f4dcc3b5aa765d61d8327deb882cf99">
+</div>
+<div class="button-row"><button class="link-button" type="submit">Identify</button><button class="link-button" type="button" id="identify-clear">Clear</button></div>
+<p class="tool-message" id="identify-message" role="status" hidden></p>
+<div class="tool-output-row">
+<div class="tool-output-box" id="identify-output" aria-live="polite"></div>
+<button class="copy-button" type="button" data-copy-target="identify-output" aria-label="Copy results" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</form>
+</section>
+<section class="panel" id="jwt-decoder">
+<h2 class="panel-title">JWT Decoder</h2>
+<p>Paste a JSON Web Token to read its header and payload. Time claims are shown as UTC dates.</p>
+<div class="callout callout-warning"><p>The signature is not verified. Decoding only reads the token, and anyone can create a token with any claims. Never trust a token because it decodes.</p></div>
+<div class="tool-form">
+<div class="tool-field">
+<label class="tool-label" for="jwt-input">Token</label>
+<textarea class="tool-textarea" id="jwt-input" rows="4" spellcheck="false" autocomplete="off" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."></textarea>
+</div>
+<div class="button-row"><button class="link-button" type="button" id="jwt-clear">Clear</button></div>
+<p class="tool-message" id="jwt-message" role="status" hidden></p>
+<div class="jwt-grid">
+<div class="tool-field">
+<span class="tool-label" id="jwt-header-label">Header</span>
+<div class="tool-output-row">
+<pre class="tool-output tool-output-box" id="jwt-header" tabindex="0" aria-labelledby="jwt-header-label"></pre>
+<button class="copy-button" type="button" data-copy-target="jwt-header" aria-label="Copy header" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+<div class="tool-field">
+<span class="tool-label" id="jwt-payload-label">Payload</span>
+<div class="tool-output-row">
+<pre class="tool-output tool-output-box" id="jwt-payload" tabindex="0" aria-labelledby="jwt-payload-label"></pre>
+<button class="copy-button" type="button" data-copy-target="jwt-payload" aria-label="Copy payload" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</div>
+<div class="tool-output-row">
+<dl class="result-list" id="jwt-claims" aria-label="Token details"></dl>
+<button class="copy-button" type="button" data-copy-target="jwt-claims" aria-label="Copy token details" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</section>
+<section class="panel" id="subnet-calculator">
+<h2 class="panel-title">Subnet Calculator</h2>
+<p>Enter an IPv4 address in CIDR notation such as <code>10.10.10.0/24</code>, or an address with a netmask such as <code>192.168.1.77 255.255.255.192</code>.</p>
+<form class="tool-form" id="subnet-form" novalidate>
+<div class="tool-grid">
+<div class="tool-field">
+<label class="tool-label" for="subnet-address">IPv4 address or CIDR</label>
+<input class="tool-input" id="subnet-address" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" placeholder="10.10.10.0/24">
+</div>
+<div class="tool-field">
+<label class="tool-label" for="subnet-mask">Netmask or prefix (optional)</label>
+<input class="tool-input" id="subnet-mask" type="text" inputmode="decimal" spellcheck="false" autocomplete="off" placeholder="255.255.255.0 or 24">
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="submit">Calculate</button><button class="link-button" type="button" id="subnet-clear">Clear</button></div>
+<p class="tool-message" id="subnet-message" role="status" hidden></p>
+<div class="tool-output-row">
+<dl class="result-list" id="subnet-output" aria-label="Subnet details"></dl>
+<button class="copy-button" type="button" data-copy-target="subnet-output" aria-label="Copy subnet details" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</form>
+</section>
+<section class="panel" id="timestamp-converter">
+<h2 class="panel-title">Timestamp Converter</h2>
+<p>Convert Unix time in seconds or milliseconds and Windows FILETIME (100 nanosecond intervals since 1601-01-01 UTC, used in NTFS, the registry and Active Directory) to dates, and dates back to timestamps.</p>
+<form class="tool-form" id="timestamp-form" novalidate>
+<div class="tool-grid">
+<div class="tool-field">
+<label class="tool-label" for="timestamp-value">Timestamp</label>
+<input class="tool-input" id="timestamp-value" type="text" inputmode="numeric" spellcheck="false" autocomplete="off" placeholder="1795703400">
+</div>
+<div class="tool-field">
+<label class="tool-label" for="timestamp-type">Timestamp type</label>
+<select class="tool-select" id="timestamp-type">
+<option value="auto">Detect automatically</option>
+<option value="seconds">Unix seconds</option>
+<option value="milliseconds">Unix milliseconds</option>
+<option value="filetime">Windows FILETIME</option>
+</select>
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="submit">Convert to date</button><button class="link-button" type="button" id="timestamp-now">Now</button></div>
+</form>
+<form class="tool-form" id="date-form" novalidate>
+<div class="tool-grid">
+<div class="tool-field">
+<label class="tool-label" for="date-value">Date and time (ISO 8601)</label>
+<input class="tool-input" id="date-value" type="text" spellcheck="false" autocomplete="off" placeholder="2026-11-26 14:30:00Z">
+</div>
+<div class="tool-field">
+<label class="tool-label" for="date-zone">Time zone when none is given</label>
+<select class="tool-select" id="date-zone">
+<option value="utc">UTC</option>
+<option value="local">Local time</option>
+</select>
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="submit">Convert to timestamp</button><button class="link-button" type="button" id="timestamp-clear">Clear</button></div>
+<p class="tool-message" id="timestamp-message" role="status" hidden></p>
+<div class="tool-output-row">
+<dl class="result-list" id="timestamp-output" aria-label="Converted times"></dl>
+<button class="copy-button" type="button" data-copy-target="timestamp-output" aria-label="Copy converted times" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</form>
+</section>
+<section class="panel" id="recipe-decoder">
+<h2 class="panel-title">Recipe Decoder</h2>
+<p>Chain decoding steps like a small CyberChef. Add steps, reorder them and see the result after each one, which is how layered encodings in CTF challenges, malware droppers and phishing links come apart. Auto detect looks at the latest output and suggests the next step.</p>
+<div class="tool-form">
+<div class="tool-field">
+<label class="tool-label" for="recipe-input">Input</label>
+<textarea class="tool-textarea" id="recipe-input" rows="4" spellcheck="false" autocomplete="off" placeholder="SGVsbG8gV29ybGQ="></textarea>
+</div>
+<div class="tool-field">
+<span class="tool-label">Auto detect</span>
+<div class="hint-list" id="recipe-hints" aria-live="polite"></div>
+</div>
+<div class="tool-grid">
+<div class="tool-field">
+<label class="tool-label" for="recipe-operation">Operation</label>
+<select class="tool-select" id="recipe-operation"></select>
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="button" id="recipe-add">Add step</button><button class="link-button" type="button" id="recipe-reset">Remove all steps</button><button class="link-button" type="button" id="recipe-clear">Clear input</button></div>
+<p class="tool-message" id="recipe-message" role="status" hidden></p>
+<ol class="recipe-steps" id="recipe-steps" aria-label="Recipe steps"></ol>
+<div class="tool-field">
+<label class="tool-label" for="recipe-output">Final output</label>
+<div class="tool-output-row">
+<textarea class="tool-textarea tool-output" id="recipe-output" rows="4" spellcheck="false" readonly></textarea>
+<button class="copy-button" type="button" data-copy-target="recipe-output" aria-label="Copy final output" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</div>
+<p class="tool-note">Only the list of steps is remembered in this browser. The input and output are never saved. Gunzip needs a browser with DecompressionStream and stops at 8 MB of unpacked data.</p>
+</section>
+<section class="panel" id="regex-tester">
+<h2 class="panel-title">Regex Tester</h2>
+<p>Test a JavaScript regular expression against sample text. Matches are highlighted and every capture group is listed. The presets cover patterns that come up when hunting through logs, dumps and source code.</p>
+<div class="tool-form">
+<div class="tool-grid">
+<div class="tool-field">
+<label class="tool-label" for="regex-preset">Preset</label>
+<select class="tool-select" id="regex-preset">
+<option value="">Custom pattern</option>
+</select>
+</div>
+<div class="tool-field">
+<label class="tool-label" for="regex-flags">Flags</label>
+<input class="tool-input" id="regex-flags" type="text" spellcheck="false" autocomplete="off" value="g" maxlength="8" placeholder="g, i, m, s, u">
+</div>
+</div>
+<div class="tool-field">
+<label class="tool-label" for="regex-pattern">Pattern</label>
+<input class="tool-input" id="regex-pattern" type="text" spellcheck="false" autocomplete="off" placeholder="\b(\d{1,3}\.){3}\d{1,3}\b">
+</div>
+<div class="tool-field">
+<label class="tool-label" for="regex-text">Test text</label>
+<textarea class="tool-textarea" id="regex-text" rows="5" spellcheck="false" autocomplete="off"></textarea>
+</div>
+<div class="button-row"><button class="link-button" type="button" id="regex-clear">Clear</button></div>
+<p class="tool-message" id="regex-message" role="status" hidden></p>
+<div class="tool-field">
+<span class="tool-label" id="regex-highlight-label">Highlighted matches</span>
+<pre class="tool-output-box regex-highlight" id="regex-highlight" tabindex="0" aria-labelledby="regex-highlight-label"></pre>
+</div>
+<div class="tool-field">
+<span class="tool-label">Matches and capture groups</span>
+<div class="tool-output-row">
+<div class="tool-table-wrap" id="regex-table">
+<table class="tool-table">
+<thead><tr><th scope="col">Match</th><th scope="col">Position</th><th scope="col">Text</th><th scope="col">Groups</th></tr></thead>
+<tbody id="regex-matches"></tbody>
+</table>
+</div>
+<button class="copy-button" type="button" data-copy-target="regex-table" aria-label="Copy matches" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</div>
+<p class="tool-note">Presets match by shape only. A 32 character hex string is not always an MD5 hash, and a 16 digit number is not always a card, so the card preset adds a Luhn check to each match. A badly written pattern can still freeze the tab on long text.</p>
+</section>
+<section class="panel" id="cidr-tools">
+<h2 class="panel-title">CIDR Tools</h2>
+<p>Turn scopes into target lists, check whether an address is in scope and shrink long allow lists. IPv4 and IPv6 both work. For netmask, broadcast and host counts of one network use the <a href="#subnet-calculator">Subnet Calculator</a>.</p>
+<form class="tool-form" id="cidr-expand-form" novalidate>
+<h3 class="tool-heading">Expand a network or range into a list</h3>
+<div class="tool-grid">
+<div class="tool-field">
+<label class="tool-label" for="cidr-expand-input">CIDR or range</label>
+<input class="tool-input" id="cidr-expand-input" type="text" spellcheck="false" autocomplete="off" placeholder="10.10.10.0/28 or 10.10.10.5-10.10.10.20">
+</div>
+<div class="tool-field">
+<label class="tool-label" for="cidr-expand-mode">List</label>
+<select class="tool-select" id="cidr-expand-mode">
+<option value="all">Every address</option>
+<option value="hosts">Usable hosts only (IPv4)</option>
+</select>
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="submit">Expand</button><button class="link-button" type="button" id="cidr-expand-clear">Clear</button></div>
+<p class="tool-message" id="cidr-expand-message" role="status" hidden></p>
+<div class="tool-field">
+<label class="tool-label" for="cidr-expand-output">Addresses (at most 4,096 are listed)</label>
+<div class="tool-output-row">
+<textarea class="tool-textarea tool-output" id="cidr-expand-output" rows="6" spellcheck="false" readonly></textarea>
+<button class="copy-button" type="button" data-copy-target="cidr-expand-output" aria-label="Copy addresses" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</form>
+<form class="tool-form" id="cidr-contains-form" novalidate>
+<h3 class="tool-heading">Check whether an address is inside a network</h3>
+<div class="tool-grid tool-grid-top">
+<div class="tool-field">
+<label class="tool-label" for="cidr-contains-address">IP address</label>
+<input class="tool-input" id="cidr-contains-address" type="text" spellcheck="false" autocomplete="off" placeholder="10.10.14.7 or 2001:db8::1">
+</div>
+<div class="tool-field">
+<label class="tool-label" for="cidr-contains-networks">Networks, one per line</label>
+<textarea class="tool-textarea" id="cidr-contains-networks" rows="3" spellcheck="false" autocomplete="off" placeholder="10.10.0.0/16"></textarea>
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="submit">Check</button><button class="link-button" type="button" id="cidr-contains-clear">Clear</button></div>
+<p class="tool-message" id="cidr-contains-message" role="status" hidden></p>
+<div class="tool-output-row">
+<dl class="result-list" id="cidr-contains-output" aria-label="Results for each network"></dl>
+<button class="copy-button" type="button" data-copy-target="cidr-contains-output" aria-label="Copy results" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</form>
+<form class="tool-form" id="cidr-merge-form" novalidate>
+<h3 class="tool-heading">Merge and summarize a list</h3>
+<div class="tool-field">
+<label class="tool-label" for="cidr-merge-input">Networks, addresses or ranges, one per line</label>
+<textarea class="tool-textarea" id="cidr-merge-input" rows="5" spellcheck="false" autocomplete="off" placeholder="192.168.0.0/24"></textarea>
+</div>
+<div class="button-row"><button class="link-button" type="submit">Merge</button><button class="link-button" type="button" id="cidr-merge-clear">Clear</button></div>
+<p class="tool-message" id="cidr-merge-message" role="status" hidden></p>
+<div class="tool-field">
+<label class="tool-label" for="cidr-merge-output">Smallest list of networks that covers the same addresses</label>
+<div class="tool-output-row">
+<textarea class="tool-textarea tool-output" id="cidr-merge-output" rows="5" spellcheck="false" readonly></textarea>
+<button class="copy-button" type="button" data-copy-target="cidr-merge-output" aria-label="Copy merged networks" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</form>
+</section>
+<section class="panel" id="password-strength">
+<h2 class="panel-title">Password Strength Checker</h2>
+<p>See how long a password would hold up against guessing. The check runs in this tab only: the password is never saved, logged or sent, and the field is emptied when you leave the page. Still, test a password that is built like yours, not the real one.</p>
+<div class="tool-form">
+<div class="tool-field">
+<label class="tool-label" for="password-input">Password</label>
+<div class="tool-output-row">
+<input class="tool-input" id="password-input" type="password" spellcheck="false" autocomplete="off" autocapitalize="off" maxlength="256">
+<button class="link-button password-toggle" type="button" id="password-toggle" aria-pressed="false">Show</button>
+</div>
+</div>
+<div class="strength-meter" id="password-meter" aria-hidden="true"><span class="strength-segment"></span><span class="strength-segment"></span><span class="strength-segment"></span><span class="strength-segment"></span><span class="strength-segment"></span></div>
+<p class="strength-rating" id="password-rating" role="status"></p>
+<div class="button-row"><button class="link-button" type="button" id="password-clear">Clear</button></div>
+<dl class="result-list" id="password-details" aria-label="Password details"></dl>
+<ul class="finding-list" id="password-findings" aria-label="Findings"></ul>
+<div class="tool-field">
+<span class="tool-label">Estimated time to crack, on average</span>
+<dl class="result-list" id="password-crack-times" aria-label="Estimated time to crack"></dl>
+</div>
+</div>
+<div class="callout callout-tip"><p>Length beats complexity. Use a passphrase of 4 to 6 random words for the few passwords you must remember, and let a password manager create and store a unique random password for everything else. Add multi-factor authentication or a passkey where you can. See <a href="Maximum_Security.html#passwords">Personal Security: passwords</a>.</p></div>
+<p class="tool-note">The entropy figure is an estimate. It starts from length and character variety, then lowers the result for a small built in list of the most common passwords, keyboard walks, sequences, repeats and years. It cannot know about reuse, leaked passwords or personal details such as names and birthdays, so a good rating is not a guarantee.</p>
+</section>
+<section class="panel" id="defang-refang">
+<h2 class="panel-title">Defang and Refang</h2>
+<p>Make URLs, domains, IP addresses and email addresses unclickable before you put them in a report, ticket or chat (<code>hxxp</code>, <code>[.]</code>, <code>[@]</code>), and turn defanged indicators back into their real form for tools that need them.</p>
+<div class="tool-form">
+<div class="tool-field">
+<label class="tool-label" for="defang-input">Input</label>
+<textarea class="tool-textarea" id="defang-input" rows="5" spellcheck="false" autocomplete="off" placeholder="http://malicious.example.com/login.php"></textarea>
+</div>
+<label class="tool-check" for="defang-bracket-scheme"><input type="checkbox" id="defang-bracket-scheme"><span>Also write <code>://</code> as <code>[://]</code></span></label>
+<div class="button-row"><button class="link-button" type="button" id="defang-run">Defang</button><button class="link-button" type="button" id="refang-run">Refang</button><button class="link-button" type="button" id="defang-swap">Swap input and output</button><button class="link-button" type="button" id="defang-clear">Clear</button></div>
+<p class="tool-message" id="defang-message" role="status" hidden></p>
+<div class="tool-field">
+<label class="tool-label" for="defang-output">Output</label>
+<div class="tool-output-row">
+<textarea class="tool-textarea tool-output" id="defang-output" rows="5" spellcheck="false" readonly></textarea>
+<button class="copy-button" type="button" data-copy-target="defang-output" aria-label="Copy output" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+</div>
+<div class="callout callout-warning"><p>Refanged indicators are live again. Do not open them in your normal browser: use an isolated lab or a sandbox.</p></div>
+<p class="tool-note">Anything shaped like a domain is defanged, so a file name such as <code>report.pdf</code> in running text is changed too. Check the output before you send it.</p>
+</section>
+<section class="panel" id="cvss-calculator">
+<h2 class="panel-title">CVSS 4.0 Calculator</h2>
+<p>Build a CVSS v4.0 vector from the metrics, or paste a vector to read it. The score follows the FIRST CVSS v4.0 specification: the vector is mapped to a MacroVector, looked up in the official score table and refined by severity distance, the same way as the FIRST reference calculator (BSD 2-Clause, FIRST and Red Hat).</p>
+<form class="tool-form" id="cvss-form" novalidate>
+<div class="cvss-card" id="cvss-card" aria-live="polite">
+<span class="cvss-score" id="cvss-score">0.0</span>
+<span class="cvss-severity" id="cvss-severity">None</span>
+</div>
+<div class="tool-field">
+<label class="tool-label" for="cvss-vector">Vector string</label>
+<div class="tool-output-row">
+<input class="tool-input" id="cvss-vector" type="text" spellcheck="false" autocomplete="off" placeholder="CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N">
+<button class="copy-button" type="button" data-copy-target="cvss-vector" aria-label="Copy vector" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</div>
+<div class="button-row"><button class="link-button" type="submit">Parse vector</button><button class="link-button" type="button" id="cvss-reset">Reset</button></div>
+<p class="tool-message" id="cvss-message" role="status" hidden></p>
+<h3 class="tool-heading">Base metrics</h3>
+<div class="tool-grid tool-grid-bottom" id="cvss-group-base"></div>
+<details class="disclosure">
+<summary>Threat metrics</summary>
+<div class="disclosure-body"><div class="tool-grid tool-grid-bottom" id="cvss-group-threat"></div></div>
+</details>
+<details class="disclosure">
+<summary>Environmental metrics</summary>
+<div class="disclosure-body"><div class="tool-grid tool-grid-bottom" id="cvss-group-environmental"></div></div>
+</details>
+<details class="disclosure">
+<summary>Supplemental metrics (do not change the score)</summary>
+<div class="disclosure-body"><div class="tool-grid tool-grid-bottom" id="cvss-group-supplemental"></div></div>
+</details>
+<div class="tool-output-row">
+<dl class="result-list" id="cvss-details" aria-label="Score details"></dl>
+<button class="copy-button" type="button" data-copy-target="cvss-details" aria-label="Copy score details" title="Copy"><img src="../Assets/Icon/Copy.svg" alt="" width="20" height="20"></button>
+</div>
+</form>
+<dl class="result-list severity-scale" aria-label="CVSS severity ratings">
+<div class="result-row"><dt class="result-term">None</dt><dd class="result-value">0.0</dd></div>
+<div class="result-row"><dt class="result-term">Low</dt><dd class="result-value">0.1 to 3.9</dd></div>
+<div class="result-row"><dt class="result-term">Medium</dt><dd class="result-value">4.0 to 6.9</dd></div>
+<div class="result-row"><dt class="result-term">High</dt><dd class="result-value">7.0 to 8.9</dd></div>
+<div class="result-row"><dt class="result-term">Critical</dt><dd class="result-value">9.0 to 10.0</dd></div>
+</dl>
+<p class="tool-note">A base score (CVSS-B) measures severity, not risk. Add threat and environmental metrics for your own systems before using it to set priorities. CVSS 3.x vectors use different metrics and cannot be pasted here.</p>
+</section>
+</div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+</body>
+</html>

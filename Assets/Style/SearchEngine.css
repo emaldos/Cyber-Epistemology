@@ -1,0 +1,8 @@
+.search-filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; border-bottom: 1px solid var(--color-border); }
+.search-filter { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid var(--color-border); border-radius: 999px; background: transparent; color: var(--color-text-muted); font: inherit; font-size: 0.8rem; line-height: 1.5; cursor: pointer; }
+.search-filter:hover:not(:disabled) { border-color: var(--color-accent); color: var(--color-text); }
+.search-filter.is-active { border-color: var(--color-accent); background: var(--color-accent); color: var(--color-on-accent, var(--color-surface)); }
+.search-filter:disabled { opacity: 0.45; cursor: default; }
+.search-filter-count { font-variant-numeric: tabular-nums; font-size: 0.72rem; opacity: 0.85; }
+.search-result-section { display: inline-block; margin-right: 6px; padding: 0 6px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text-muted); font-size: 0.7rem; }
+.search-loading { padding: 8px 12px; color: var(--color-text-muted); font-size: 0.8rem; }
