@@ -35,6 +35,10 @@ Live site:
 | Utilities that run in your browser | My cheat sheet, ready to print or export |
 | ![ATT&CK index](Screenshots/AttackIndex.webp) | ![Light theme](Screenshots/LightTheme.webp) |
 | ATT&CK techniques by tactic | Light theme, also dark and high contrast |
+| ![AI security overview](Screenshots/AiSecurity.webp) | ![Command builder](Screenshots/CommandBuilder.webp) |
+| AI Security mapped to OWASP LLM Top 10 and ATLAS | Command builder with every flag explained |
+| ![Practice quizzes](Screenshots/PracticeQuiz.webp) | ![Incident response checklists](Screenshots/IncidentResponse.webp) |
+| Practice quizzes on 11 topics | Incident response checklists with a timeline |
 ### On a phone
 <img src="Screenshots/Mobile.webp" alt="Home page on a phone" width="240"> <img src="Screenshots/MobileMenu.webp" alt="Menu on a phone" width="240"> <img src="Screenshots/MobilePlanner.webp" alt="Study planner on a phone" width="240">
 ## Features
