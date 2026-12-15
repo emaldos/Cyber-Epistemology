@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const siteName = "Cyber Epistemology";
-  const siteVersion = "V3.2.1";
+  const siteVersion = "V3.2.2";
   const repositoryUrl = "https://github.com/emaldos/Cyber-Epistemology";
   const homeItem = { label: "Home", description: "Start page and site search", path: "index.html", icon: "Home.svg" };
   const navigationGroups = [

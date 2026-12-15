@@ -1,4 +1,4 @@
-# Cyber Epistemology V3.2.1
+# Cyber Epistemology V3.2.2
 A free cyber security knowledge base for students, analysts, admins and penetration testers. Plain HTML, CSS and JavaScript with no build step, no frameworks and no online dependencies. Works on phones, tablets and computers.
 Live site:
 ## https://emaldos.github.io/Cyber-Epistemology/

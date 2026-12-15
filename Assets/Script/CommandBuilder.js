@@ -75,45 +75,35 @@
     return button;
   };
   let infoTipCount = 0;
-  const openInfoTips = new Set();
+  const shownInfoTips = new Set();
   const createInfoTip = (title, text) => {
     infoTipCount += 1;
     const cardIdentifier = "builder-info-" + infoTipCount;
-    const button = createElement("button", { className: "info-button", type: "button", "aria-label": "About " + title, "aria-expanded": "false", "aria-controls": cardIdentifier, "aria-describedby": cardIdentifier }, [createIcon("Info.svg")]);
-    const closeButton = createElement("button", { className: "info-card-close", type: "button", "aria-label": "Close" }, [createIcon("Close.svg")]);
-    const card = createElement("div", { className: "info-card", id: cardIdentifier, role: "note" }, [createElement("div", { className: "info-card-header" }, [createElement("span", { className: "info-card-title", text: title }), closeButton]), createElement("p", { className: "info-card-text", text })]);
+    const button = createElement("button", { className: "info-button", type: "button", "aria-label": "About " + title, "aria-describedby": cardIdentifier }, [createIcon("Info.svg")]);
+    const card = createElement("div", { className: "info-card", id: cardIdentifier, role: "tooltip" }, [createElement("p", { className: "info-card-text", text })]);
     const anchor = createElement("div", { className: "info-anchor" }, [card]);
     const tip = { button, anchor };
-    const setPeek = isPeek => anchor.classList.toggle("is-peek", isPeek && !anchor.classList.contains("is-open"));
-    const setOpen = isOpen => {
-      anchor.classList.toggle("is-open", isOpen);
-      anchor.classList.remove("is-peek");
-      button.setAttribute("aria-expanded", String(isOpen));
-      if (isOpen) openInfoTips.add(tip);
-      else openInfoTips.delete(tip);
+    tip.setShown = isShown => {
+      anchor.classList.toggle("is-peek", isShown);
+      if (isShown) shownInfoTips.add(tip);
+      else shownInfoTips.delete(tip);
     };
-    tip.close = () => setOpen(false);
-    button.addEventListener("mouseenter", () => setPeek(true));
-    button.addEventListener("mouseleave", () => setPeek(false));
-    button.addEventListener("focus", () => setPeek(true));
-    button.addEventListener("blur", () => setPeek(false));
+    button.addEventListener("mouseenter", () => tip.setShown(true));
+    button.addEventListener("mouseleave", () => tip.setShown(false));
+    button.addEventListener("focus", () => tip.setShown(true));
+    button.addEventListener("blur", () => tip.setShown(false));
     button.addEventListener("click", event => {
       event.preventDefault();
-      setOpen(!anchor.classList.contains("is-open"));
-    });
-    closeButton.addEventListener("click", () => {
-      setOpen(false);
-      button.focus();
+      tip.setShown(true);
     });
     return tip;
   };
   document.addEventListener("keydown", event => {
-    if (event.key !== "Escape" || !openInfoTips.size) return;
-    [...openInfoTips].forEach(tip => tip.close());
+    if (event.key === "Escape") [...shownInfoTips].forEach(tip => tip.setShown(false));
   });
-  document.addEventListener("click", event => {
-    [...openInfoTips].forEach(tip => {
-      if (!tip.anchor.contains(event.target) && !tip.button.contains(event.target)) tip.close();
+  document.addEventListener("pointerdown", event => {
+    [...shownInfoTips].forEach(tip => {
+      if (!tip.button.contains(event.target)) tip.setShown(false);
     });
   });
   const decoratePanelTitle = container => {
